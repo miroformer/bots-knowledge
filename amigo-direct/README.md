@@ -4,13 +4,13 @@
 
 При смене задачи сначала перечитать `instructions.md`, `hypotheses.md`, `decisions.md` этой папки и `_global/house-rules.md`.
 
-## Файлы, скопированные из amigorent
+## Файлы, перенесённые из amigorent
 
-Содержимое скопировано как есть, без правок. Источник: `miroformer/amigorent`, коммит `959b29006009ed5f802a50d03970a0b8ac37774f` (2026-11-27, ветка `main`). В `amigorent` файлы не удалялись и не изменялись.
+Источник копий: `miroformer/amigorent`, коммит `959b29006009ed5f802a50d03970a0b8ac37774f` (2026-11-27, ветка `main`).
 
-| Файл здесь | Исходный путь в amigorent |
-|---|---|
-| `yandex-direct-playbook.md` | `docs/yandex-direct-playbook.md` |
-| `car-copy.mdc` | `.cursor/rules/car-copy.mdc` |
+| Файл здесь | Исходный путь в amigorent | Статус оригинала |
+|---|---|---|
+| `yandex-direct-playbook.md` | `docs/yandex-direct-playbook.md` | Оригинал удалён из `amigorent` в коммите `ae666b22d6495afa8c66c9bf525594c44d1df615`. Канон регламента Директа теперь здесь. |
+| `car-copy.mdc` | `.cursor/rules/car-copy.mdc` | Оригинал остаётся в `amigorent` как рабочее правило Cursor. Копия здесь — справочная. |
 
-`yandex-direct-playbook.md` — рабочий регламент ведения Директа; канон направления пока живёт в нём, см. `instructions.md`. `car-copy.mdc` — правила текстов карточек авто на amigorent.ru (не инструкция Директа, но лежало в том же репозитории как правило знаний).
+`yandex-direct-playbook.md` — рабочий регламент ведения Директа; канон направления пока живёт в нём, см. `instructions.md`.
