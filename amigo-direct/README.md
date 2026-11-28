@@ -15,6 +15,3 @@
 | Файл здесь | Исходный путь в amigorent | Статус |
 |---|---|---|
 | `instructions.md` и `playbook.md` | `docs/yandex-direct-playbook.md` | Оригинал удалён из `amigorent` в коммите `ae666b22d6495afa8c66c9bf525594c44d1df615`. 28.11.2026 текст разделён по ролям: правила — в `instructions.md`, сценарии и чек-листы — в `playbook.md`. Старое имя `yandex-direct-playbook.md` удалено. |
-| `car-copy.mdc` | `.cursor/rules/car-copy.mdc` | Оригинал остаётся в `amigorent` как рабочее правило Cursor. Копия здесь — справочная. |
-
-`car-copy.mdc` — правила текстов карточек авто на amigorent.ru (не инструкция Директа, но лежало в том же репозитории как правило знаний).
