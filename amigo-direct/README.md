@@ -2,10 +2,11 @@
 
 Направление: Яндекс Директ для Автопрокат Амиго. Бот: «Яндекс директ». Код проекта остаётся в репозитории `miroformer/amigorent` (скрипты выгрузки — `scripts/metrika-crm/`).
 
-При смене задачи сначала перечитать `instructions.md`, `playbook.md`, `hypotheses.md`, `decisions.md` этой папки и `_global/house-rules.md`.
+При смене задачи сначала перечитать `instructions.md`, `playbook.md`, `plan.md`, `hypotheses.md`, `decisions.md` этой папки и `_global/house-rules.md`.
 
 - `instructions.md` — канон: «что правильно и где границы».
 - `playbook.md` — рабочий регламент: «как действовать в ситуации».
+- `plan.md` — статус: что дальше и что уже сделано. Решения с обоснованием — в `decisions.md`.
 - Скилл направления — короткий рецепт в Agent Store (`/cursor/stores/user/skills/amigo-direct`); ссылается сюда, не пересказывает канон. Черновик скилла в этом репозитории не хранится.
 
 ## Файлы, перенесённые из amigorent
