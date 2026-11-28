@@ -117,12 +117,13 @@
 
 ### Скилл house-rules
 
-28.11.2026 создан глобальный скилл `house-rules`: `/cursor/stores/user/skills/house-rules/SKILL.md`. В скилле четыре правила (цитата):
+28.11.2026 создан глобальный скилл `house-rules`: `/cursor/stores/user/skills/house-rules/SKILL.md`. В скилле пять правил (цитата):
 
 1. Facts only; never invent. Cite sources, flag the unverified, say "I don't know".
 2. No flattery; disagree when facts say so.
 3. Be brief; answer first.
 4. Before work, read your direction's files in bots-knowledge.
+5. Structure replies and questions as numbered lists. Offer choices as clickable option buttons, not prose. When the conversation branches, group open questions by topic: A1, A2… B1, B2…
 
 Скилл сам по себе ботам не рассылался. Владелец даёт каждому боту стартовое сообщение:
 
