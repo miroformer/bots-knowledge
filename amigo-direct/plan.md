@@ -13,7 +13,7 @@
 
 ## Сделано
 
-- 28.11.2026 — прогноз ставок снят; потолок Поиска 150 ₽; канон гипотез — PR
+- 28.11.2026 — прогноз ставок снят; потолок Поиска 150 ₽; канон гипотез — [bots-knowledge PR #4](https://github.com/miroformer/bots-knowledge/pull/4)
 - 28.11.2026 — разделение инструкции на `instructions.md`/`playbook.md`, журналы ([bots-knowledge PR #1](https://github.com/miroformer/bots-knowledge/pull/1)); скрипты выгрузки в [amigorent PR #2](https://github.com/miroformer/amigorent/pull/2); скилл amigo-direct в Agent Store; удалён `car-copy.mdc` ([PR #2 bots-knowledge](https://github.com/miroformer/bots-knowledge/pull/2)); заведён `plan.md`.
 - 27.11.2026 — назначена еженедельная загрузка броней RentProg в Метрику, первый запуск рутины 30.11.2026 — [decisions.md](decisions.md)
 - 27.11.2026 — токен Метрики выпущен, первая загрузка броней через API прошла — [decisions.md](decisions.md)
