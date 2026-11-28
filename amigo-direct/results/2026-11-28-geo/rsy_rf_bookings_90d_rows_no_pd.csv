@@ -1,0 +1,22 @@
+created,state,metrika_status,revenue,source,source_field
+2026-09-01,Отъездила,PAID,25500.0,rsy-rf,client.source
+2026-09-02,Отъездила,PAID,20100.0,rsy-rf,client.source
+2026-09-03,Отъездила,PAID,27800.0,rsy-rf,client.source
+2026-09-03,Отмена,CANCELLED,8400.0,rsy-rf,client.source
+2026-09-04,Отъездила,PAID,17100.0,rsy-rf,client.source
+2026-09-07,Отъездила,PAID,24500.0,rsy-rf,client.source
+2026-09-07,Отмена,CANCELLED,9600.0,rsy-rf,client.source
+2026-09-16,В обработке,IN_PROGRESS,5600.0,rsy-rf,client.source
+2026-09-17,В обработке,IN_PROGRESS,8400.0,rsy-rf,client.source
+2026-09-20,Отъездила,PAID,4100.0,rsy-rf,client.source
+2026-09-20,Новая,IN_PROGRESS,4100.0,rsy-rf,client.source
+2026-09-20,Новая,IN_PROGRESS,4100.0,rsy-rf,client.source
+2026-09-20,Отъездила,PAID,5200.0,rsy-rf,client.source
+2026-09-21,Отъездила,PAID,11000.0,rsy-rf,client.source
+2026-10-05,Отъездила,PAID,4900.0,rsy-rf,client.source
+2026-10-09,Отъездила,PAID,15600.0,rsy-rf,client.source
+2026-10-19,Отъездила,PAID,12800.0,rsy-rf,client.source
+2026-10-19,Отъездила,PAID,12600.0,rsy-rf,client.source
+2026-11-02,Отъездила,PAID,5700.0,rsy-rf,client.source
+2026-11-03,Отъездила,PAID,6100.0,rsy-rf,client.source
+2026-11-23,Отмена,CANCELLED,21600.0,rsy-rf,client.source
