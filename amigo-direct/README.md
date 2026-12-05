@@ -1,6 +1,6 @@
 # amigo-direct
 
-Направление: Яндекс Директ для Автопрокат Амиго. Бот: «Яндекс директ». Код проекта остаётся в репозитории `miroformer/amigorent` (скрипты выгрузки — `scripts/metrika-crm/`).
+Направление: Яндекс Директ для Автопрокат Амиго. Бот: «Директ Амиго». Код проекта остаётся в репозитории `miroformer/amigorent` (скрипты выгрузки — `scripts/metrika-crm/`).
 
 При смене задачи сначала перечитать `instructions.md`, `playbook.md`, `plan.md`, `hypotheses.md`, `decisions.md` этой папки и `_global/house-rules.md`.
 
