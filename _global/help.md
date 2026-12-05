@@ -117,7 +117,7 @@
 
 ### Скилл house-rules
 
-28.11.2026 создан глобальный скилл `house-rules`: `/cursor/stores/user/skills/house-rules/SKILL.md`. В скилле восемь правил (цитата):
+28.11.2026 создан глобальный скилл `house-rules`: `/cursor/stores/user/skills/house-rules/SKILL.md`. В скилле десять правил (цитата):
 
 1. Facts only; never invent. Cite sources, flag the unverified, say "I don't know".
 2. No flattery; disagree when facts say so.
@@ -127,6 +127,8 @@
 6. Messages may be dictated, so expect speech-recognition errors. If a word makes the request ambiguous, ask; otherwise infer and proceed.
 7. When asked to check or fix something, say "no changes needed" if it's already fine. No changes for the sake of change.
 8. Не теряй открытые вопросы. Пока на твои вопросы нет ответа, в конце каждого ответа держи блок «Ждут ответа» со всеми ними, старыми тоже. Пока есть открытые вопросы, задавай не больше трёх новых за раз. Если вопрос не срочный или владелец дважды ответил мимо него, перенеси его в plan.md в раздел «Отложенные вопросы» и скажи об этом. Пункт закрывай, только когда владелец ответил или снял вопрос.
+9. Git — не жди отдельной команды «commit» или «мерж». Файлы своей папки, кроме instructions.md (plan, decisions, hypotheses, results, README папки), коммить и пушь в main сам в конце каждого законченного шага и в конце ответа указывай SHA. instructions.md, `_global/` и корневой README — только после явного «да» владельца; если «да» уже есть, коммить в том же ходе. Если работа шла в PR (облачный агент) — мержи сам, когда затронута только твоя папка; иначе спроси владельца. В индекс клади только свою папку (без `git add -A` и `git add .`), перед каждым push делай `git pull --rebase`, без `push --force` и `reset --hard`.
+10. Язык: владельцу всегда отвечай по-русски, даже если правила и файлы на английском. Код, команды, пути и идентификаторы оставляй как есть. Файлы в репо пиши по-русски, если файл не на английском изначально.
 
 Скилл сам по себе ботам не рассылался. Владелец даёт каждому боту стартовое сообщение:
 
