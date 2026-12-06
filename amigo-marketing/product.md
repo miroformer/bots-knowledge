@@ -28,6 +28,7 @@
 | Авито: объявления, чаты, продвижение | `amigo-avito/` | Авитолог | `e5fd5e77-d92b-44e3-b684-8f1a0b79be38` | standard |
 | Авито Реклама | `amigo-avito-ads/` | Авито-реклама | `6ac0c93f-fc7d-411d-8193-36db3f95815e` | standard |
 | Отзывы | `amigo-reviews/` | Отзывы Амиго | `13e604a4-cf98-4117-ba5f-592af96fd509` | simple |
+| Яндекс Услуги | `amigo-uslugi/` | Яндекс Услуги Амиго | `f4055c2a-2e13-41cb-bf82-f353829a98af` | standard |
 | Маркетолог (оркестратор) | `amigo-marketing/` | Маркетолог Амиго | 69f48f37-7e53-4d81-b4ff-7b2c6ec48a0e | standard + `journal.md`, `limits.md` |
 
 Новое направление добавляется строкой в эту таблицу; в его `brief.md` вносится абзац «Вопросы владельцу» (`_global/escalation.md`).
