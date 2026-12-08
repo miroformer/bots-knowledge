@@ -12,8 +12,24 @@
 
 | Набор данных | Владелец (пишет) | Читатели | Источник истины | Формат |
 |---|---|---|---|---|
-| Структура аккаунта Директа (кампании, группы) | `amigo-direct` | Человек, `amigo-marketing` | API Директа v5, сервисы кампаний и групп | Объекты API. Вторая копия у Метрики не ведётся |
-| Расходы, клики, CTR по кампаниям | `amigo-direct` | Человек, `amigo-marketing` | Reports API Директа | Отчёт TSV. Это не конверсии |
+| Структура аккаунта Директа (кампании, группы) | `amigo-direct` | Человек, `amigo-marketing` | API Директа v5, сервисы кампаний и групп | Объекты API. Опубликованный справочник кампаний: `amigo-direct/results/campaigns_reference.json` (рутина `direct_structure_sync`). Вторая копия у Метрики не ведётся |
+| Расходы, клики, CTR по кампаниям | `amigo-direct` | Человек, `amigo-marketing` | Reports API Директа | Отчёт TSV и `amigo-direct/results/daily_YYYY-MM-DD.json` (рутина `direct_daily_metrics`). Это не конверсии |
 | Конверсии по целям (онлайн) | `amigo-metrika` | `amigo-direct`, человек | Reporting API Метрики | Агрегаты, которые публикует бот Метрики. Отдельной таблицы конверсий у Директа нет |
+| Брони и выручка из Рентпрог | `amigo-metrika` (рутина `rentprog_revenue_sync`) | `amigo-direct`, `amigo-marketing`, человек | API Рентпрог, только чтение. Если API не отвечает — Google Sheets, лист обновляет человек. Ссылку на таблицу и URL API в репозиторий не писать | Промежуточный JSON `amigo-metrika/results/rentprog/YYYY-MM-DD.json`: `client_id` или `yclid`; `phone_hash_md5` — только если обоих нет, для связки брони с визитом внутри `rentprog_revenue_sync`. Плюс `booking_id`, `amount`, `status` (`paid` / `cancelled` / `pending`), `booking_date`. CSV загрузки в Метрику этот набор не задаёт: там только `Yclid` или `ClientId`. Бакеты статусов — `amigo-direct/product.md`, «Продажа и статусы броней RentProg» |
+| Офлайн-конверсии, загруженные в Метрику | `amigo-metrika` (рутина `offline_conversions_upload`) | `amigo-direct`, человек | Ответ метода загрузки и отчёты Метрики. Центр конверсий в интерфейсе — контроль человека, не вторая запись бота | Лог: `upload_date`, `rows_sent`, `rows_accepted`, `rows_rejected`, `errors`. Файл: `amigo-metrika/results/offline_uploads/YYYY-MM-DD.log` |
+| Агрегат «конверсия Метрики ↔ бронь Рентпрог ↔ выручка» | `amigo-metrika` (рутина `conversions_revenue_link`) | `amigo-direct`, `amigo-marketing`, человек | Сводка двух строк выше и целей Метрики. Директ вторую копию не пишет | JSON: `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
+| Живой список целей счётчика | `amigo-metrika` (рутина `goals_reference_sync`) | `amigo-direct`, человек | Management API Метрики, список целей | JSON: `id`, `name`. Файл: `amigo-metrika/results/goals_reference.json`. Ручной лист человека ниже эта строка не заменяет |
 | Нормализованные события Вебвизора (JSON) | `amigo-metrika` | Человек, `amigo-marketing` (для гипотез) | Локальные файлы в `amigo-metrika/results/` | JSON по схеме инструкции Вебвизора. Папки `results/` пока нет: до неё передача через `handoff.md`. В Google Sheets как общую базу не писать. Сырые записи Директ не читает: сегмент он получает агрегатом от Метрики |
-| Справочник целей и сегментов | Человек (ручной лист) | Все боты, только чтение | Лист человека: `_shared/reference/` или Google Sheets, править может только человек | Папки `_shared/reference/` нет. Ссылку на таблицу и кабинет в репозиторий не писать. Живой список `goal_id` Метрика читает из Management API и не выдумывает |
+| Справочник целей и сегментов | Человек (ручной лист) | Все боты, только чтение | Лист человека: `_shared/reference/` или Google Sheets, править может только человек | Папки `_shared/reference/` нет. Ссылку на таблицу и кабинет в репозиторий не писать. Живой список целей — отдельная строка выше, его пишет `amigo-metrika` |
+
+## Правила
+
+Выручка и статус брони — данные Рентпрог. Конверсия без статуса `paid` не считается выручкой. Директ не запрашивает Рентпрог напрямую — только через агрегаты `amigo-metrika`.
+
+Для загрузки офлайн-конверсий в CSV допускаются только `Yclid` или `ClientId`. `phone_hash_md5` используется только для промежуточного сопоставления внутри `rentprog_revenue_sync` и в CSV не попадает.
+
+`paid` в этой таблице — нормализованный бакет. Имена статусов в Рентпрог здесь не перечисляются.
+
+TODO, вопрос человеку: базовый URL и метод API Рентпрог в этом репозитории не записаны. Пока их нет, `rentprog_revenue_sync` берёт выгрузку тем же способом, что уже описанный скрипт `export_rentprog.py` (путь — `amigo-direct/playbook.md`, §7.3), ключ вне репозитория. URL в контракт не подставлять.
+
+TODO, вопрос человеку: в `amigo-direct/product.md` действующий канал загрузки — `simple_orders`. Новый регламент — `offline_conversions_upload`. Оба канала на одни и те же брони не запускать. Какой канал остаётся единственным? Прежнее окно выгрузки — 90 дней, у `rentprog_revenue_sync` — 7. Какое окно оставить?
