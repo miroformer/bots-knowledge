@@ -26,7 +26,7 @@
 |---|---|---|---|---|
 | `16-1` | Ежедневная проверка Директа Амиго (§16.1) | `CRON_TZ=Europe/Kaliningrad 0 10 * * *` — ежедневно 10:00 | гибкое, ±15 мин | бессрочно |
 | `07-12` | Подъём бюджета Поиск-Туристы-РФ 07.12 | `CRON_TZ=Europe/Kaliningrad 0 9 7 12 *` — разовая, 07.12 в 09:00 | гибкое, ±15 мин | **выполнено 06.12**: бюджет уже 6 000 ₽/нед; рутину удалить |
-| `rentprog` | Еженедельная загрузка броней RentProg и недельный разбор (§16.2) | `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00 | гибкое, ±15 мин | бессрочно |
+| `rentprog` | Недельный разбор (§16.2); загрузку броней делает `amigo-metrika` | `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00 | гибкое, ±15 мин | бессрочно |
 | `11` | Проверка Директа Амиго 11 декабря | `CRON_TZ=Europe/Kaliningrad 0 10 11 12 *` — разовая, 11.12 в 10:00 | точное | разовая; после запуска удалить |
 | `2-16-3` | Проверка стратегий и гипотез раз в 2 недели (§16.3) | `CRON_TZ=Europe/Kaliningrad 0 10 * * 5` — каждая пятница 10:00; работает только в даты из текста | гибкое, ±15 мин | бессрочно |
 | `16-4` | Ежемесячная сверка канона и итоги месяца (§16.4) | `CRON_TZ=Europe/Kaliningrad 0 10 1 * *` — 1-го числа 10:00 | гибкое, ±15 мин | бессрочно |
@@ -70,30 +70,27 @@
 Понедельник 07.12.2026: подготовить подъём недельного бюджета кампании «Поиск | Туристы | Остальная РФ» 716826933 (Яндекс Директ, Автопрокат Амиго) — владелец решил 01.12 поднять его 07.12, затем ступени 14.12 и 28.12. Цель — поднять текущую загрузку парка (бронируют за несколько дней, на праздники загрузка неполная). Прочитай bots-knowledge/amigo-direct/instructions.md §15 и decisions.md. Через коннектор yandex-direct (только чтение) возьми текущий недельный бюджет и стратегию 716826933, расход/клики/конверсии за 23.11–06.12, долю расхода от бюджета, и брони по метке direct-rf из Метрики (счётчик сайта, id в доступах). Предложи конкретную новую сумму (обоснуй цифрами) и 2–3 варианта виджетом. Ничего не менять в кабинете без явного «да» владельца в этом чате.
 ````
 
-### `rentprog` — Еженедельная загрузка броней RentProg и недельный разбор (§16.2)
+### `rentprog` — Недельный разбор (§16.2); загрузка у `amigo-metrika`
 
 - Расписание: `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00
 - Время срабатывания: гибкое, ±15 мин
 - Срок: бессрочно
-- Примечание: Загрузка в Метрику одобрена владельцем 27.11 как рутина; таблицу учёта обновляет по понедельникам.
+- Примечание: Загрузка — рутины `amigo-metrika` (`playbook.md`). Живая рутина в боте сама не меняется, пока её не пересоздадут из текста ниже. Таблицу учёта по-прежнему обновляет этот понедельник. Одобрение загрузки 27.11 остаётся фактом.
 
 Текст рутины:
 
 ````
 С 30.11.2026 API Директа (коннектор yandex-direct, логин из доступов) разрешён для чтения. Изменения в кабинете — только после «да» владельца. МК 116164014 через API не видна — её данные брать из веб-интерфейса.
 
-Weekly upload of Автопрокат Амиго bookings from RentProg into Yandex Yandex Metrika site counter (id in the access file). The owner approved it on 27.11.2026.
+Do not upload bookings. The Metrika bot loads them (bots-knowledge/amigo-metrika/playbook.md). The owner approved a RentProg upload on 27.11.2026; that approval is not a second upload by this bot.
 
-1. In /workspace/amigo-direct/metrika-crm/ run `UPLOAD_SCOPE=full ./weekly_upload.sh` with RENTPROG_API_KEY taken from env. It re-uploads the full 90 days with merge_mode=SAVE, and the Metrika token is read from the token file named in the access file.
-2. Never print or log the token, the key, or any personal data (phones, names).
-3. Prepare a short report in Russian. It should give:
-   - how many rows were uploaded and the validation status;
-   - CRM orders matched to visits from the ym:s:cdpOrdersAllOrders report, with the number of paid orders and revenue;
-   - direct-* bookings and sales over the last 7 days, if the script shows them.
-4. On an error, for example an expired token (401) or RentProg returning invalid credentials, report exactly what failed and what is needed. Do not press «Обновить токен» in RentProg.
-5. Change nothing in Direct or Metrika apart from this upload.
-6. Update the accounting Google Sheet «Амиго Директ — учёт эффективности» (link and Google account — in the access file; never call share_file): add the past week (Mon–Sun) to «Неделя», recompute the last 4 weeks (bookings mature late) and the current month in «Месяц», refresh «Когорты и повторные», add a row to «Журнал». Spend from the Direct API with VAT; bookings/revenue from RentProg first touch by client_source label (direct=Поиск 118451722, direct-rf=Туристы 716826933, direct-MK=МК 116164014, direct-brand=Бренд 716793412, rsy-rf=Сети-РФ 705260591, rsy-kld=Сети-Кгд 45014174); Metrika as a control column; margin from «Параметры»!B2. No phones, names or hashes in the sheet. Scripts and notes: /workspace/amigo-direct/accounting-2026-11-30/ (build.py, README.md).
-7. After the upload and sheet update finish (or fail), call WakeParent with the report and a request to run the weekly review per bots-knowledge/amigo-direct/instructions.md §16.2 and §15 for every active campaign in Direct (login from the access file): spend, clicks, CPC, conversions by strategy goals vs the 10/week threshold (15.1); booking cost from two sources (Metrika last visit, RentProg first touch), 1.5x rule (§7.5); amigorent.ru position vs the target position 2–3 on Поиск (top-1 is almost always rentacar.yandex.ru) using the last 3 days of the competitor-scrape Google Sheet «Амиго — реклама конкурентов Яндекс» and Direct's position/impression share report (§14); negative-keyword candidates over 28 days (≥2 clicks, 0 conversions, 15.6 A), checked against the «Минус-слова» sheet (never add «каршеринг»); strategy learning state and restarts (15.2); Yandex recommendations in the cabinet. Output at most 3 improvements as a widget with before→after numbers and expected effect, or «изменений не предлагаю» with reasons. Nothing is changed without the owner's «да».
+1. Do not upload. Do not run `weekly_upload.sh` and do not call the RentProg API. Upload routines: `rentprog_revenue_sync`, `offline_conversions_upload`, `offline_conversions_verify` in bots-knowledge/amigo-metrika/playbook.md. They belong to the Metrika bot.
+2. Read amigo-metrika/results/offline_uploads and offline_verify for the last 7 days. If the files are missing, say the upload is not confirmed.
+3. Bookings and revenue for the report come from amigo-metrika/results/conversions_revenue/. Do not query RentProg to fill gaps.
+4. Never print or log the token, the key, or any personal data (phones, names, hashes).
+5. Change nothing in Direct or Metrika.
+6. Update the accounting Google Sheet «Амиго Директ — учёт эффективности» (link and Google account — in the access file; never call share_file): add the past week (Mon–Sun) to «Неделя», recompute the last 4 weeks (bookings mature late) and the current month in «Месяц», refresh «Когорты и повторные», add a row to «Журнал». Spend from the Direct API with VAT; bookings/revenue from the Metrika aggregate conversions_revenue (client_source on the row; do not call RentProg). Labels: direct=Поиск 118451722, direct-rf=Туристы 716826933, direct-MK=МК 116164014, direct-brand=Бренд 716793412, rsy-rf=Сети-РФ 705260591, rsy-kld=Сети-Кгд 45014174; Metrika as a control column; margin from «Параметры»!B2. No phones, names or hashes in the sheet. Scripts and notes: /workspace/amigo-direct/accounting-2026-11-30/ (build.py, README.md).
+7. After the log check and sheet update finish (or fail), call WakeParent with the report and a request to run the weekly review per bots-knowledge/amigo-direct/instructions.md §16.2 and §15 for every active campaign in Direct (login from the access file): spend, clicks, CPC, conversions by strategy goals vs the 10/week threshold (15.1); booking cost from two sources (Metrika last visit, RentProg first touch), 1.5x rule (§7.5); amigorent.ru position vs the target position 2–3 on Поиск (top-1 is almost always rentacar.yandex.ru) using the last 3 days of the competitor-scrape Google Sheet «Амиго — реклама конкурентов Яндекс» and Direct's position/impression share report (§14); negative-keyword candidates over 28 days (≥2 clicks, 0 conversions, 15.6 A), checked against the «Минус-слова» sheet (never add «каршеринг»); strategy learning state and restarts (15.2); Yandex recommendations in the cabinet. Output at most 3 improvements as a widget with before→after numbers and expected effect, or «изменений не предлагаю» with reasons. Nothing is changed without the owner's «да».
 
 Everything goes to the owner in this Grok Bot chat, in Russian, every run, including on errors.
 ````
