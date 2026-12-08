@@ -83,7 +83,7 @@
 
 ### Выгрузка броней в Метрику и метки (из §7.3)
 
-- Для Амиго: выгрузка броней из RentProg в Метрику (счётчик — доступы: /workspace/amigo-direct-notes/access.md) как упрощённые заказы (`simple_orders`). Метка `direct-*` пишется в `client.source` при создании клиента (first-touch), не в `booking.source`. Хэши телефонов MD5 разрешены; персональные данные и токены в чат и git не попадают.
+- Для Амиго: выгрузка броней из RentProg в Метрику (счётчик `48045371`) как упрощённые заказы (`simple_orders`, `merge_mode=SAVE`). С 08.12.2026 окно 30 дней, запуск 1-го числа; до этого было 90 дней по понедельникам. Метка `direct-*` пишется в `client.source` при создании клиента (first-touch), не в `booking.source`. Хэши телефонов MD5 разрешены; персональные данные и токены в чат и git не попадают.
 
 Счётчик профиля организации и ссылки на таблицы — в доступах: /workspace/amigo-direct-notes/access.md.
 
@@ -111,7 +111,7 @@
 
 | Путь | Назначение |
 |---|---|
-| `/workspace/amigo-direct/metrika-crm/` | Боевые скрипты выгрузки RentProg → Метрика: `export_rentprog.py`, `weekly_upload.sh`. Путь рутины `rentprog` указывает сюда, пока не сменят. Путь токена — в доступах. Выходы `out-*` и логи не коммитить |
+| `/workspace/amigo-direct/metrika-crm/` | Скрипт `export_rentprog.py`. Запускает бот Метрики 1-го числа (`simple_orders_upload`). `weekly_upload.sh` не запускать. Путь токена — в доступах. Выходы `out-*` и логи не коммитить |
 | `/workspace/amigo-direct/accounting-2026-11-30/` | Сборка таблицы учёта эффективности: `build.py`, `make_week_sheet.py`, `svodka.py`, `README.md` |
 | `/workspace/amigo-direct/geo-check-2026-12-05/` | Промежуточная проверка 05.12: `pull_metrika.py` (только чтение), `metrika/*.csv`, выгрузка RentProg без ПД, `logs/`. Папка `direct/` пустая |
 | `/workspace/amigo-direct/geo-analysis/` | Разбор гео 28.11 (без ПД); часть лежит в репо `results/2026-11-28-geo/` |
