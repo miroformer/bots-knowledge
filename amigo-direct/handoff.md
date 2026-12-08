@@ -303,7 +303,7 @@ H-20261128-01 (потолок Поиска 100→150 ₽ как гипотеза
 
 | Что | Путь или ссылка |
 |---|---|
-| Рабочие скрипты выгрузки RentProg → Метрика | `/workspace/amigo-direct/metrika-crm/` (`export_rentprog.py`, `weekly_upload.sh`). Путь рутины не менять, пока она указывает сюда. |
+| Прежние скрипты выгрузки RentProg → Метрика | `/workspace/amigo-direct/metrika-crm/` (`export_rentprog.py`, `weekly_upload.sh`) — история на 27.11.2026. Действующая загрузка — `amigo-metrika/playbook.md`, рутина `offline_conversions_upload`. Директ эти скрипты не запускает. |
 | Процедура съёма конкурентов | `/workspace/amigo-monitor/README.md` |
 | Разбор гео 28.11 (без ПД) | `/workspace/amigo-direct/geo-analysis/` и в репо `amigo-direct/results/2026-11-28-geo/` |
 | Скилл направления | Agent Store, `/amigo-direct`; черновик на компьютере: `/workspace/amigo-direct/skill-draft/` |

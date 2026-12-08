@@ -84,7 +84,7 @@
 
 Do not upload bookings. The Metrika bot loads them (bots-knowledge/amigo-metrika/playbook.md). The owner approved a RentProg upload on 27.11.2026; that approval is not a second upload by this bot.
 
-1. Do not upload. Do not run `weekly_upload.sh` and do not call the RentProg API. Upload routines: `rentprog_revenue_sync`, `offline_conversions_upload`, `offline_conversions_verify` in bots-knowledge/amigo-metrika/playbook.md. They belong to the Metrika bot.
+1. Do not upload and do not call the RentProg API. The upload is `offline_conversions_upload` in bots-knowledge/amigo-metrika/playbook.md. It belongs to the Metrika bot.
 2. Read amigo-metrika/results/offline_uploads and offline_verify for the last 7 days. If the files are missing, say the upload is not confirmed.
 3. Bookings and revenue for the report come from amigo-metrika/results/conversions_revenue/. Do not query RentProg to fill gaps.
 4. Never print or log the token, the key, or any personal data (phones, names, hashes).

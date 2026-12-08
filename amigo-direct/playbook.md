@@ -124,7 +124,7 @@
 Текущий регламент — рутины `amigo-metrika` (`amigo-metrika/playbook.md`): `rentprog_revenue_sync`, `offline_conversions_upload`, `offline_conversions_verify`. Этот бот их не запускает и API Рентпрог не вызывает. Ниже — факт на 27.11.2026. Прежний понедельничный запуск `weekly_upload.sh` в текст рутины `rentprog` больше не входит (`plan.md`).
 
 - Ручной загрузки CRM-заказов в интерфейсе Метрики нет. Путь — API: `POST доступы: /workspace/amigo-direct-notes/access.md`.
-- Скрипты: в репозитории `miroformer/amigorent/scripts/metrika-crm/` (`export_rentprog.py`, `weekly_upload.sh`). Боевой запуск рутины идёт с компьютера ботов из `/workspace/amigo-direct/metrika-crm/` (этот путь не менять, пока рутина указывает сюда).
+- Скрипты на 27.11.2026 лежали в `miroformer/amigorent/scripts/metrika-crm/` (`export_rentprog.py`, `weekly_upload.sh`) и на компьютере ботов в `/workspace/amigo-direct/metrika-crm/`. Это история. Действующая загрузка — `amigo-metrika/playbook.md`, рутина `offline_conversions_upload`. Директ эти скрипты не запускает.
 - 27.11.2026 Метрика приняла все 1 605 броней за 90 дней без ошибок проверки. Привязка к визитам обычно занимает до нескольких часов; к визитам Метрика привязывает заказы в окне 21 дня.
 - **Как было до переноса:** по понедельникам около 9:00 по Калининграду, все 90 дней (`UPLOAD_SCOPE=full`), чтобы обновлялись статусы старых броней (например, «Новая» → «Активная»). Первый запуск рутины — 30.11.2026. Окно новых рутин Метрики — 7 дней; расхождение окон — вопрос в `_shared/data-contracts.md`, само окно не расширять.
 - Токен Метрики и ключ RentProg в чат и git не попадают. Выходные CSV (в том числе с MD5 телефонов) и `out-*/`, `logs/` не коммитим.
