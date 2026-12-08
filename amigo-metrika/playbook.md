@@ -2,7 +2,7 @@
 
 Рутины загрузки броней и выручки. Кто владеет наборами — [`_shared/data-contracts.md`](../_shared/data-contracts.md). Кто каким API ходит — [`_shared/access-rules.md`](../_shared/access-rules.md). Как читать Reporting API — инструкция Контура А; её правила семплирования и схема вывода здесь не копируются.
 
-Id счётчика, ключ Рентпрог и токен — в доступах, не в репозитории. В файлы `results/` не писать токен, телефоны, имена и сам `phone_hash_md5`.
+Id счётчика, ключ Рентпрог и токен — в доступах, не в репозитории. В файлы `results/` не писать токен, телефоны и имена. `phone_hash_md5` — только в JSON `rentprog_revenue_sync`, если нет `client_id` и `yclid`. В CSV загрузки его нет.
 
 Бакеты `paid` / `cancelled` / `pending` и отсев `technical=true` — `amigo-direct/product.md`, «Продажа и статусы броней RentProg». Список статусов здесь не копируется. Выручка — поле `total` этой выгрузки. Конверсия без `paid` выручкой не считается.
 
@@ -24,7 +24,7 @@ Id счётчика, ключ Рентпрог и токен — в доступ
 
 Источник — API Рентпрог, только чтение, тем же способом, что `export_rentprog.py` (`amigo-direct/playbook.md`, §7.3). URL в этот файл не писать: его в репозитории нет (TODO в `_shared/data-contracts.md`). Если API не отвечает — читать Google Sheets, лист обновляет человек; ссылку не писать. В Рентпрог не писать и не нажимать «Обновить токен».
 
-Поля файла: `booking_id`, `client_id` или `yclid` или признак `phone_hash_present` без самого хэша, `amount`, `status`, `booking_date`, `paid_date`, `client_source` — только если поле есть в выгрузке. В лог рутины: сколько записей и сколько с `status=paid`.
+Поля файла: `booking_id`, `client_id` или `yclid`, `amount`, `status`, `booking_date`, `paid_date`, `client_source` — только если поле есть в выгрузке. `phone_hash_md5` писать в этот JSON, только если нет `client_id` и `yclid`: он нужен для связки брони с визитом и дальше в CSV не копируется. В лог рутины: сколько записей и сколько с `status=paid`.
 
 ### `goals_reference_sync`
 
@@ -38,7 +38,7 @@ TODO, вопрос человеку: какое `name` из справочник
 
 `DateTime` — Unix-время `paid_date`, только уже наступившее ([передача офлайн-конверсий](https://yandex.ru/dev/metrika/ru/management/offline-conv)). Нет `paid_date` — строку не слать, в лог `skipped_no_paid_date`. Дату брони вместо даты оплаты не подставлять.
 
-Идентификатор, по справке того же раздела. Колонки `ClientIdType` в CSV нет: `client_id_type` возвращает метод загрузки. Один файл — один тип. Сначала файл колонки `Yclid` для строк с `yclid`. Затем файл колонки `ClientId` для строк без `yclid`, но с `client_id`. Строка с обоими идёт только в файл `Yclid`. `phone_hash_md5` в колонки `ClientId`, `UserId` и `Yclid` не подставлять: для этого метода такого идентификатора в справке нет. Строка только с хэшем — `skipped_no_documented_id`.
+Идентификатор выбирается по приоритету: `yclid` → `client_id`. Если ни того, ни другого нет — строка пропускается и логируется (`skipped_no_documented_id`). Колонки `ClientIdType` в CSV нет: `client_id_type` возвращает метод загрузки. Один файл — один тип. Сначала файл колонки `Yclid`. Затем файл колонки `ClientId` для строк без `yclid`. Строка с обоими идёт только в файл `Yclid`.
 
 Остальные колонки: `Target`, `Price` (точка как десятичный разделитель), `Currency` — `RUB`, если колонка пишется. Тело запроса — `multipart/form-data`, UTF-8, файл до 1 ГБ. Адрес и scope — `_shared/access-rules.md`.
 

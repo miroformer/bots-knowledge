@@ -15,7 +15,7 @@
 | Структура аккаунта Директа (кампании, группы) | `amigo-direct` | Человек, `amigo-marketing` | API Директа v5, сервисы кампаний и групп | Объекты API. Опубликованный справочник кампаний: `amigo-direct/results/campaigns_reference.json` (рутина `direct_structure_sync`). Вторая копия у Метрики не ведётся |
 | Расходы, клики, CTR по кампаниям | `amigo-direct` | Человек, `amigo-marketing` | Reports API Директа | Отчёт TSV и `amigo-direct/results/daily_YYYY-MM-DD.json` (рутина `direct_daily_metrics`). Это не конверсии |
 | Конверсии по целям (онлайн) | `amigo-metrika` | `amigo-direct`, человек | Reporting API Метрики | Агрегаты, которые публикует бот Метрики. Отдельной таблицы конверсий у Директа нет |
-| Брони и выручка из Рентпрог | `amigo-metrika` (рутина `rentprog_revenue_sync`) | `amigo-direct`, `amigo-marketing`, человек | API Рентпрог, только чтение. Если API не отвечает — Google Sheets, лист обновляет человек. Ссылку на таблицу и URL API в репозиторий не писать | JSON/CSV: `client_id` или `yclid` или `phone_hash_md5`, `booking_id`, `amount`, `status` (`paid` / `cancelled` / `pending`), `booking_date`. Файл: `amigo-metrika/results/rentprog/YYYY-MM-DD.json`. Какой статус Рентпрог в какой бакет входит — `amigo-direct/product.md`, «Продажа и статусы броней RentProg»; список здесь не копируется |
+| Брони и выручка из Рентпрог | `amigo-metrika` (рутина `rentprog_revenue_sync`) | `amigo-direct`, `amigo-marketing`, человек | API Рентпрог, только чтение. Если API не отвечает — Google Sheets, лист обновляет человек. Ссылку на таблицу и URL API в репозиторий не писать | Промежуточный JSON `amigo-metrika/results/rentprog/YYYY-MM-DD.json`: `client_id` или `yclid`; `phone_hash_md5` — только если обоих нет, для связки брони с визитом внутри `rentprog_revenue_sync`. Плюс `booking_id`, `amount`, `status` (`paid` / `cancelled` / `pending`), `booking_date`. CSV загрузки в Метрику этот набор не задаёт: там только `Yclid` или `ClientId`. Бакеты статусов — `amigo-direct/product.md`, «Продажа и статусы броней RentProg» |
 | Офлайн-конверсии, загруженные в Метрику | `amigo-metrika` (рутина `offline_conversions_upload`) | `amigo-direct`, человек | Ответ метода загрузки и отчёты Метрики. Центр конверсий в интерфейсе — контроль человека, не вторая запись бота | Лог: `upload_date`, `rows_sent`, `rows_accepted`, `rows_rejected`, `errors`. Файл: `amigo-metrika/results/offline_uploads/YYYY-MM-DD.log` |
 | Агрегат «конверсия Метрики ↔ бронь Рентпрог ↔ выручка» | `amigo-metrika` (рутина `conversions_revenue_link`) | `amigo-direct`, `amigo-marketing`, человек | Сводка двух строк выше и целей Метрики. Директ вторую копию не пишет | JSON: `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
 | Живой список целей счётчика | `amigo-metrika` (рутина `goals_reference_sync`) | `amigo-direct`, человек | Management API Метрики, список целей | JSON: `id`, `name`. Файл: `amigo-metrika/results/goals_reference.json`. Ручной лист человека ниже эта строка не заменяет |
@@ -25,6 +25,8 @@
 ## Правила
 
 Выручка и статус брони — данные Рентпрог. Конверсия без статуса `paid` не считается выручкой. Директ не запрашивает Рентпрог напрямую — только через агрегаты `amigo-metrika`.
+
+Для загрузки офлайн-конверсий в CSV допускаются только `Yclid` или `ClientId`. `phone_hash_md5` используется только для промежуточного сопоставления внутри `rentprog_revenue_sync` и в CSV не попадает.
 
 `paid` в этой таблице — нормализованный бакет. Имена статусов в Рентпрог здесь не перечисляются.
 
