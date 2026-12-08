@@ -30,6 +30,17 @@ Id счётчика, ключ Рентпрог и токен — в доступ
 
 Уведомление человеку — сообщение в чат этого бота, как у `offline_conversions_verify`. Отдельного канала алертов в папке нет, новый не заводить. В тексте: имя рутины, дата, флаг (`sharp_drop`, `no_paid_bookings`, `target_name_missing`, `low_acceptance`, `verify_mismatch`) и одно предложение, что проверить. Телефоны, имена клиентов и суммы броней в уведомление не попадают.
 
+### Dry-run
+
+Три открытых вопроса — в [`decisions-request.md`](decisions-request.md): URL API Рентпрог, канал загрузки, имя цели для `Target`. Пока все три не закрыты, рутины работают с `dry_run=true`. В `false` режим переключает человек, не бот.
+
+- `rentprog_revenue_sync` читает выгрузку `export_rentprog.py` и пишет результат в `results/rentprog/`. К API Рентпрог в этом режиме не обращается.
+- `offline_conversions_upload` формирует CSV, проверяет колонки и статусы и не вызывает `/offline_conversions/upload`. В лог: `dry_run=true`, `rows_prepared`, `rows_would_send`.
+- `offline_conversions_verify` не запускается: сверять нечего.
+- `conversions_revenue_link` строится по файлу `rentprog/` и Reporting API. Выручка в агрегате помечается `source=export`, не `source=api`.
+
+Dry-run проверяет формат CSV, фильтр `status=paid` и логику `Target` до реального канала. В API загрузки ничего не пишется.
+
 ### `rentprog_revenue_sync`
 
 Выгрузка броней за последние 7 дней: в окно входит запись, у которой дата брони или дата оплаты попадает в эти 7 дней. Поля, которых нет в выгрузке, не выдумывать. Бронь старше окна, у которой ни одна из этих дат в окно не попала, в этот запуск не входит.
