@@ -48,7 +48,7 @@ Id счётчика, ключ Рентпрог и токен — в доступ
 
 Берёт последний `rentprog/YYYY-MM-DD.json`. В CSV только `status=paid`. `Target` — `id` из `goals_reference.json`.
 
-TODO, вопрос человеку: какое `name` из справочника писать в `Target`. Файла `decisions.md` в этой папке нет. Пока имя цели не записано туда, API не вызывать, в лог — `skip_no_target_goal`. Ближайшее по звучанию имя не выбирать.
+TODO, вопрос человеку: какое `name` из справочника писать в `Target`. Пока имя не записано в `decisions.md`, API не вызывать, в лог — `skip_no_target_goal` (`target_name_missing` в разделе валидации). Ближайшее по звучанию имя не выбирать.
 
 `DateTime` — Unix-время `paid_date`, только уже наступившее ([передача офлайн-конверсий](https://yandex.ru/dev/metrika/ru/management/offline-conv)). Нет `paid_date` — строку не слать, в лог `skipped_no_paid_date`. Дату брони вместо даты оплаты не подставлять.
 
