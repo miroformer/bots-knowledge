@@ -17,7 +17,7 @@
 | Вебвизор (данные собирает `amigo-metrika`) | Штатного API сырых записей нет | нет | Плеер в интерфейсе Метрики, не API | В Google Sheets как общую базу не пишет. Сырой JSON Директ не читает |
 | Человек | Нет API. Ручной справочник целей и сегментов | нет | — | Единственный, кто правит этот лист. Боты его не перезаписывают |
 
-`metrika:write`, `metrika:expenses` и `metrika:user_params` в этот контур не входят. Пока их нет в таблице выше, бот их не использует. `metrika:offline_data` есть только у `amigo-metrika` для рутины `offline_conversions_upload`. `amigo-direct` его не использует.
+`metrika:offline_data` есть только у `amigo-metrika` и только для рутины `offline_conversions_upload`. `amigo-direct` его не использует. `metrika:write`, `metrika:expenses` и `metrika:user_params` в контур не входят ни у кого.
 
 Загрузка офлайн-конверсий: тело `multipart/form-data`, файл CSV в UTF-8, не больше 1 ГБ. Лимита на число строк справка не даёт ([частые вопросы](https://yandex.ru/dev/metrika/ru/faq)). Обработка — до 3 часов ([метод загрузки](https://yandex.ru/dev/metrika/ru/management/openapi/offline_conversions/upload_1)). В ответе `client_id_type`: `CLIENT_ID`, `YCLID`, `USER_ID`. Это поле ответа, не колонка CSV. Колонки файла — в `amigo-metrika/playbook.md`; здесь список не копируется.
 
