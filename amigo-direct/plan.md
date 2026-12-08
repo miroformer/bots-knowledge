@@ -75,7 +75,7 @@
 - Расписание: `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00
 - Время срабатывания: гибкое, ±15 мин
 - Срок: бессрочно
-- Примечание: Загрузка — рутины `amigo-metrika` (`playbook.md`). Живая рутина в боте сама не меняется, пока её не пересоздадут из текста ниже. Таблицу учёта по-прежнему обновляет этот понедельник. Одобрение загрузки 27.11 остаётся фактом.
+- Примечание: Загрузку делает `amigo-metrika` 1-го числа, 30 дней (`playbook.md`). Живая рутина в боте сама не меняется, пока её не пересоздадут из текста ниже. Таблицу учёта по-прежнему обновляет этот понедельник. Одобрение канала 27.11 остаётся фактом. Окно и день заменены 08.12.
 
 Текст рутины:
 
@@ -84,8 +84,8 @@
 
 Do not upload bookings. The Metrika bot loads them (bots-knowledge/amigo-metrika/playbook.md). The owner approved a RentProg upload on 27.11.2026; that approval is not a second upload by this bot.
 
-1. Do not upload and do not call the RentProg API. The upload is `offline_conversions_upload` in bots-knowledge/amigo-metrika/playbook.md. It belongs to the Metrika bot.
-2. Read amigo-metrika/results/offline_uploads and offline_verify for the last 7 days. If the files are missing, say the upload is not confirmed.
+1. Do not upload and do not call the RentProg API. Do not run weekly_upload.sh. The upload is `simple_orders_upload` in bots-knowledge/amigo-metrika/playbook.md: 30 days, on the 1st, Metrika bot only.
+2. Read the latest amigo-metrika/results/simple_orders log. If it is missing, say the upload is not confirmed. Do not upload to fill the gap.
 3. Bookings and revenue for the report come from amigo-metrika/results/conversions_revenue/. Do not query RentProg to fill gaps.
 4. Never print or log the token, the key, or any personal data (phones, names, hashes).
 5. Change nothing in Direct or Metrika.
