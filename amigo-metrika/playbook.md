@@ -12,15 +12,15 @@ Id счётчика `48045371`, ключ Рентпрог и токен Метр
 
 | Рутина | Когда | Куда |
 |---|---|---|
-| `simple_orders_upload` | 1-е число месяца, 09:00 Калининград (10:00 МСК) | `amigo-metrika/results/simple_orders/YYYY-MM-DD.log` |
-| `conversions_revenue_link` | 1-е число, сразу после загрузки | `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
+| `simple_orders_upload` | понедельник, 06:00 Калининград (07:00 МСК) | `amigo-metrika/results/simple_orders/YYYY-MM-DD.log` |
+| `conversions_revenue_link` | понедельник, сразу после загрузки (около 06:30 Калининград) | `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
 | `goals_reference_sync` | понедельник, 05:00 МСК (04:00 Калининград) | `amigo-metrika/results/goals_reference.json` |
 
-Час 09:00 в решении 08.12.2026 не назван. Оставлен час прежней загрузки из решения 27.11.2026.
+С 10.12.2026 загрузка и агрегат идут раз в неделю по понедельникам (решение владельца 10.12.2026, `decisions.md`). Порядок в понедельник по Калининграду: 04:00 справочник целей, 06:00 загрузка, сразу после неё агрегат, 09:00 недельный разбор Директа (`rentprog`), 10:00 `direct_weekly_attribution_check`. Директ читает результат только после этого порядка.
 
 ### `simple_orders_upload`
 
-Канал — упрощённые заказы `simple_orders`, `merge_mode=SAVE`. Это решение 27.11.2026. Окно и день заменены 08.12.2026: 30 дней, 1-е число месяца. Офлайн-конверсии (`/offline_conversions/upload`) не вызывать. Второй загрузки тех же броней нет.
+Канал — упрощённые заказы `simple_orders`, `merge_mode=SAVE`. Это решение 27.11.2026. Окно заменено 08.12.2026 на 30 дней; с 10.12.2026 запуск — каждый понедельник. Офлайн-конверсии (`/offline_conversions/upload`) не вызывать. Второй загрузки тех же броней нет.
 
 Скрипт — `miroformer/amigorent`, `scripts/metrika-crm/export_rentprog.py`. Копия на компьютере ботов: `/workspace/amigo-direct/metrika-crm/`. Адрес API Рентпрог и адрес загрузки в этот файл не копировать: они в скрипте. Ключ — `RENTPROG_API_KEY` в окружении (токен интеграции компании). Токен Метрики — `.metrika_token` или `METRIKA_OAUTH_TOKEN`. MCP из `miroformer/RP-Amigo` (`playbook/rentprog-mcp.md`) — другой ключ и эта загрузка его не использует. В Рентпрог не писать и не нажимать «Обновить токен». `weekly_upload.sh` не запускать: в нём окно 90 дней и это не расписание.
 

@@ -26,10 +26,15 @@
 |---|---|---|---|---|
 | `16-1` | Ежедневная проверка Директа Амиго (§16.1) | `CRON_TZ=Europe/Kaliningrad 0 10 * * *` — ежедневно 10:00 | гибкое, ±15 мин | бессрочно |
 | `07-12` | Подъём бюджета Поиск-Туристы-РФ 07.12 | `CRON_TZ=Europe/Kaliningrad 0 9 7 12 *` — разовая, 07.12 в 09:00 | гибкое, ±15 мин | **выполнено 06.12**: бюджет уже 6 000 ₽/нед; рутину удалить |
-| `rentprog` | Недельный разбор (§16.2); загрузку броней делает `amigo-metrika` | `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00 | гибкое, ±15 мин | бессрочно |
+| `rentprog` | Недельный разбор (§16.2) после загрузки `amigo-metrika` (читает лог и агрегат, сам не грузит) | `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00 | гибкое, ±15 мин | бессрочно |
 | `11` | Проверка Директа Амиго 11 декабря | `CRON_TZ=Europe/Kaliningrad 0 10 11 12 *` — разовая, 11.12 в 10:00 | точное | разовая; после запуска удалить |
 | `2-16-3` | Проверка стратегий и гипотез раз в 2 недели (§16.3) | `CRON_TZ=Europe/Kaliningrad 0 10 * * 5` — каждая пятница 10:00; работает только в даты из текста | гибкое, ±15 мин | бессрочно |
 | `16-4` | Ежемесячная сверка канона и итоги месяца (§16.4) | `CRON_TZ=Europe/Kaliningrad 0 10 1 * *` — 1-го числа 10:00 | гибкое, ±15 мин | бессрочно |
+| `direct_structure_sync` | Справочник кампаний и групп (`direct-metrics.md`) | `CRON_TZ=Europe/Kaliningrad 0 4 * * *` — ежедневно 04:00 | гибкое, ±15 мин | бессрочно |
+| `direct_daily_metrics` | Вчерашний расход, клики, CTR по кампаниям (`direct-metrics.md`) | `CRON_TZ=Europe/Kaliningrad 0 6 * * *` — ежедневно 06:00, после справочника | гибкое, ±15 мин | бессрочно |
+| `direct_weekly_attribution_check` | Недельная сверка моделей атрибуции `LC` / `LSCCD` (`direct-metrics.md`) | `CRON_TZ=Europe/Kaliningrad 0 10 * * 1` — понедельник 10:00, после загрузки и агрегата `amigo-metrika` | гибкое, ±15 мин | бессрочно |
+
+Порядок понедельника (Калининград): 04:00 `goals_reference_sync` (Метрика) → 06:00 `simple_orders_upload` и сразу после него `conversions_revenue_link` (Метрика) → 09:00 `rentprog` → 10:00 `direct_weekly_attribution_check`. Решение владельца 10.12.2026: загрузка раз в неделю, потому что Директ решает раз в неделю.
 
 ### `16-1` — Ежедневная проверка Директа Амиго (§16.1)
 
@@ -75,17 +80,17 @@
 - Расписание: `CRON_TZ=Europe/Kaliningrad 0 9 * * 1` — понедельник 09:00
 - Время срабатывания: гибкое, ±15 мин
 - Срок: бессрочно
-- Примечание: Загрузку делает `amigo-metrika` 1-го числа, 30 дней (`playbook.md`). Живая рутина в боте сама не меняется, пока её не пересоздадут из текста ниже. Таблицу учёта по-прежнему обновляет этот понедельник. Одобрение канала 27.11 остаётся фактом. Окно и день заменены 08.12.
+- Примечание: Загрузку делает `amigo-metrika` каждый понедельник в 06:00, окно 30 дней, агрегат выручки сразу после неё (`amigo-metrika/playbook.md`, решение владельца 10.12.2026). Эта рутина идёт в 09:00, после загрузки: она читает лог и агрегат и не загружает сама. Живая рутина в боте сама не меняется, пока её не пересоздадут из текста ниже. Таблицу учёта по-прежнему обновляет этот понедельник. Одобрение канала 27.11 остаётся фактом; окно и день заменены 08.12 и 10.12.
 
 Текст рутины:
 
 ````
 С 30.11.2026 API Директа (коннектор yandex-direct, логин из доступов) разрешён для чтения. Изменения в кабинете — только после «да» владельца. МК 116164014 через API не видна — её данные брать из веб-интерфейса.
 
-Do not upload bookings. The Metrika bot loads them (bots-knowledge/amigo-metrika/playbook.md). The owner approved a RentProg upload on 27.11.2026; that approval is not a second upload by this bot.
+Do not upload bookings. The Metrika bot loads them every Monday at 06:00 Kaliningrad, and builds the revenue aggregate right after (bots-knowledge/amigo-metrika/playbook.md). The owner approved a RentProg upload on 27.11.2026; that approval is not a second upload by this bot.
 
-1. Do not upload and do not call the RentProg API. Do not run weekly_upload.sh. The upload is `simple_orders_upload` in bots-knowledge/amigo-metrika/playbook.md: 30 days, on the 1st, Metrika bot only.
-2. Read the latest amigo-metrika/results/simple_orders log. If it is missing, say the upload is not confirmed. Do not upload to fill the gap.
+1. Do not upload and do not call the RentProg API. Do not run weekly_upload.sh. The upload is `simple_orders_upload` in bots-knowledge/amigo-metrika/playbook.md: 30 days, every Monday at 06:00 Kaliningrad, Metrika bot only.
+2. Read the latest amigo-metrika/results/simple_orders log. It must be dated today (this Monday). If it is missing, older than today, or has the upload_failed flag, say the upload is not confirmed, use the previous aggregate only with that note, and do not upload to fill the gap.
 3. Bookings and revenue for the report come from amigo-metrika/results/conversions_revenue/. Do not query RentProg to fill gaps.
 4. Never print or log the token, the key, or any personal data (phones, names, hashes).
 5. Change nothing in Direct or Metrika.
@@ -93,6 +98,45 @@ Do not upload bookings. The Metrika bot loads them (bots-knowledge/amigo-metrika
 7. After the log check and sheet update finish (or fail), call WakeParent with the report and a request to run the weekly review per bots-knowledge/amigo-direct/instructions.md §16.2 and §15 for every active campaign in Direct (login from the access file): spend, clicks, CPC, conversions by strategy goals vs the 10/week threshold (15.1); booking cost from two sources (Metrika last visit, RentProg first touch), 1.5x rule (§7.5); amigorent.ru position vs the target position 2–3 on Поиск (top-1 is almost always rentacar.yandex.ru) using the last 3 days of the competitor-scrape Google Sheet «Амиго — реклама конкурентов Яндекс» and Direct's position/impression share report (§14); negative-keyword candidates over 28 days (≥2 clicks, 0 conversions, 15.6 A), checked against the «Минус-слова» sheet (never add «каршеринг»); strategy learning state and restarts (15.2); Yandex recommendations in the cabinet. Output at most 3 improvements as a widget with before→after numbers and expected effect, or «изменений не предлагаю» with reasons. Nothing is changed without the owner's «да».
 
 Everything goes to the owner in this Grok Bot chat, in Russian, every run, including on errors.
+````
+
+### `direct_structure_sync` — Справочник кампаний Директа
+
+- Расписание: `CRON_TZ=Europe/Kaliningrad 0 4 * * *` — ежедневно 04:00
+- Время срабатывания: гибкое, ±15 мин
+- Срок: бессрочно
+- Примечание: Подробности — `direct-metrics.md` → «Рутины». Если без изменений — молчит.
+
+Текст рутины:
+
+````
+Прочитай bots-knowledge/amigo-direct/direct-metrics.md, разделы «Сервис кампаний» и «Рутины». Через коннектор yandex-direct (логин из доступов, только чтение) получи список кампаний и групп аккаунта и запиши в amigo-direct/results/campaigns_reference.json только id и имена из ответа API. Токен и ключи в файл не писать. Ничего в кабинете Директа и Метрике не менять. Владельцу писать только при ошибке API.
+````
+
+### `direct_daily_metrics` — Вчерашние метрики Директа
+
+- Расписание: `CRON_TZ=Europe/Kaliningrad 0 6 * * *` — ежедневно 06:00, после справочника
+- Время срабатывания: гибкое, ±15 мин
+- Срок: бессрочно
+- Примечание: Это не база конверсий. Если без изменений — молчит.
+
+Текст рутины:
+
+````
+Прочитай bots-knowledge/amigo-direct/direct-metrics.md, разделы «Reports API», «Схема вывода» и «Рутины». Возьми вчерашние CampaignId, Clicks, Impressions, Cost, Ctr, AvgCpc только по кампаниям из amigo-direct/results/campaigns_reference.json. ReportType CAMPAIGN_PERFORMANCE_REPORT, DateRangeType CUSTOM_DATE, Format TSV, IncludeVAT один режим на весь файл. Цели и конверсионные поля не запрашивать. Результат — amigo-direct/results/daily_YYYY-MM-DD.json по схеме из раздела «Схема вывода». Ничего в кабинете и Метрике не менять. Владельцу писать только при ошибке API или если справочника кампаний нет.
+````
+
+### `direct_weekly_attribution_check` — Недельная сверка моделей атрибуции
+
+- Расписание: `CRON_TZ=Europe/Kaliningrad 0 10 * * 1` — понедельник 10:00
+- Время срабатывания: гибкое, ±15 мин
+- Срок: бессрочно
+- Примечание: Идёт после загрузки `amigo-metrika` (06:00) и агрегата выручки. Если расхождений нет — молчит.
+
+Текст рутины:
+
+````
+Прочитай bots-knowledge/amigo-direct/direct-metrics.md, разделы «Goals и AttributionModels», «Конверсии и выручка» и «Рутины». Возьми прошлую календарную неделю, понедельник–воскресенье. Один отчёт Reports API: AttributionModels LC и LSCCD, поля ConversionRate и Revenue, Goals только из amigo-metrika/results/goals_reference.json. Нет файла или нужной цели — запрос не отправляй, в handoff_to_metrika попроси проверку целей. Модели не усреднять, Revenue с ConversionRate не складывать. Проверь последний лог amigo-metrika/results/simple_orders: он должен быть сегодняшним и без upload_failed, иначе запиши в limitations, что слой заказов не подтверждён, и не объясняй расхождение причиной. Флаг divergence_over_15 ставь по правилу из direct-metrics.md. Результат перезаписывает amigo-direct/results/weekly_attribution.json. Ничего в кабинете и Метрике не менять.
 ````
 
 ### `11` — Проверка Директа Амиго 11 декабря

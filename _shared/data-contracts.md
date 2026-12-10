@@ -15,7 +15,7 @@
 | Структура аккаунта Директа (кампании, группы) | `amigo-direct` | Человек, `amigo-marketing` | API Директа v5, сервисы кампаний и групп | Объекты API. Опубликованный справочник кампаний: `amigo-direct/results/campaigns_reference.json` (рутина `direct_structure_sync`). Вторая копия у Метрики не ведётся |
 | Расходы, клики, CTR по кампаниям | `amigo-direct` | Человек, `amigo-marketing` | Reports API Директа | Отчёт TSV и `amigo-direct/results/daily_YYYY-MM-DD.json` (рутина `direct_daily_metrics`). Это не конверсии |
 | Конверсии по целям (онлайн) | `amigo-metrika` | `amigo-direct`, человек | Reporting API Метрики | Агрегаты, которые публикует бот Метрики. Отдельной таблицы конверсий у Директа нет |
-| Брони и выручка из Рентпрог | `amigo-metrika` (рутина `simple_orders_upload`) | `amigo-direct`, `amigo-marketing`, человек | Скрипт `export_rentprog.py` в `miroformer/amigorent`, `scripts/metrika-crm/`. Только чтение. URL в этот реестр не копировать. Ключ вне репозитория | Окно 30 дней, запуск 1-го числа. Служебный файл скрипта `bookings_meta_no_pd.csv` в git не коммитить. Бакеты статусов — `amigo-direct/product.md` |
+| Брони и выручка из Рентпрог | `amigo-metrika` (рутина `simple_orders_upload`) | `amigo-direct`, `amigo-marketing`, человек | Скрипт `export_rentprog.py` в `miroformer/amigorent`, `scripts/metrika-crm/`. Только чтение. URL в этот реестр не копировать. Ключ вне репозитория | Окно 30 дней, запуск каждый понедельник. Служебный файл скрипта `bookings_meta_no_pd.csv` в git не коммитить. Бакеты статусов — `amigo-direct/product.md` |
 | Загрузка заказов в Метрику | `amigo-metrika` (рутина `simple_orders_upload`) | `amigo-direct`, человек | `simple_orders`, `merge_mode=SAVE`, счётчик `48045371`. Ответ загрузки и `last_uploadings` | Лог: `amigo-metrika/results/simple_orders/YYYY-MM-DD.log`. CSV в git не коммитить. Колонки — в скрипте, здесь не копируются |
 | Агрегат «бронь Рентпрог ↔ выручка» | `amigo-metrika` (рутина `conversions_revenue_link`) | `amigo-direct`, `amigo-marketing`, человек | Мета-файл того же запуска `simple_orders_upload`, без телефонов и хэшей. Директ вторую копию не пишет | JSON: `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
 | Живой список целей счётчика | `amigo-metrika` (рутина `goals_reference_sync`) | `amigo-direct`, человек | Management API Метрики, список целей | JSON: `id`, `name`. Файл: `amigo-metrika/results/goals_reference.json`. Ручной лист человека ниже эта строка не заменяет |
@@ -26,6 +26,6 @@
 
 Выручка и статус брони — данные Рентпрог. В агрегат выручка попадает только при статусе `PAID`. Директ не запрашивает Рентпрог напрямую — только через агрегаты `amigo-metrika`.
 
-Канал загрузки один: `simple_orders`. Офлайн-конверсии не используются. Окно — 30 дней, день запуска — 1-е число месяца. Метод чтения Рентпрог и адрес загрузки записаны в `export_rentprog.py`; в этот реестр они не копируются. Имя цели для CSV не требуется.
+Канал загрузки один: `simple_orders`. Офлайн-конверсии не используются. Окно — 30 дней, запуск — каждый понедельник. Метод чтения Рентпрог и адрес загрузки записаны в `export_rentprog.py`; в этот реестр они не копируются. Имя цели для CSV не требуется.
 
 `PAID` в агрегате — статус файла Метрики. Имена статусов в Рентпрог здесь не перечисляются.
