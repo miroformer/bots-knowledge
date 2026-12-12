@@ -16,33 +16,57 @@ Id счётчика `48045371`, ключ Рентпрог и токен Метр
 
 ### `simple_orders_upload`
 
-Канал — упрощённые заказы `simple_orders`, `merge_mode=SAVE`. Это решение 27.11.2026. Окно заменено 08.12.2026 на 30 дней; с 10.12.2026 запуск — каждый понедельник. Офлайн-конверсии (`/offline_conversions/upload`) не вызывать. Второй загрузки тех же броней нет.
+Канал — упрощённые заказы `simple_orders`, `merge_mode=SAVE`, окно 30 дней по дате создания брони, каждый понедельник. Офлайн-конверсии (`/offline_conversions/upload`) не вызывать. `weekly_upload.sh` не запускать (окно 90 дней).
 
-Скрипт — `miroformer/amigorent`, `scripts/metrika-crm/export_rentprog.py`. Копия на компьютере ботов: `/workspace/amigo-direct/metrika-crm/`. Адрес API Рентпрог и адрес загрузки в этот файл не копировать: они в скрипте. Ключ — `RENTPROG_API_KEY` в окружении (токен интеграции компании). Токен Метрики — `.metrika_token` или `METRIKA_OAUTH_TOKEN`. MCP из `miroformer/RP-Amigo` (`playbook/rentprog-mcp.md`) — другой ключ и эта загрузка его не использует. В Рентпрог не писать и не нажимать «Обновить токен». `weekly_upload.sh` не запускать: в нём окно 90 дней и это не расписание.
+Источник броней — REST RentProg через `export_rentprog.py` (ключ `RENTPROG_API_KEY` в окружении; решение владельца 12.12.2026: «если API удобнее, можно его»). MCP `user-rentprog` — для разовых сверок: у него лимит около 30 вызовов в минуту, а дата создания и источник есть только в карточках, поэтому полная выгрузка через MCP занимает около 30 минут. В Рентпрог не писать.
 
-Бронь входит в окно, если дата создания попадает в последние 30 дней. Бронь старше 30 дней этим запуском не обновляется. Поля, которых нет в выгрузке, не выдумывать.
+Скрипт и файлы: `/workspace/amigo-direct/metrika-crm/` (`export_rentprog.py`, `build_aggregates.py`). Выход — `out-YYYY-MM-DD/` рядом со скриптом, вне git.
+
+Колонки CSV: `id`, `create_date_time` (Europe/Kaliningrad = пояс счётчика), `client_uniq_id`, `phones_md5`, `emails_md5`, `order_status`, `revenue`, `currency`. Строка попадает в файл, если есть телефон или почта. `revenue` — по `revenue_rule` (ниже), у `CANCELLED` пусто.
 
 Порядок:
-
-1. `python3 export_rentprog.py --days 30` без `--upload`.
-2. В лог: `window_days=30`, число строк `PAID`, `IN_PROGRESS`, `CANCELLED` в файле `metrika_simple_orders_30d.csv`. Файл без строк данных — API Метрики не вызывать, в лог `empty_window=true`. Это не ошибка.
-3. Строк больше нуля — `python3 export_rentprog.py --upload --i-confirm-upload --upload-path <этот csv> --merge-mode SAVE`.
-4. В лог код ответа. Код не 200 — флаг `upload_failed` и уведомление человеку. Свои `rows_accepted` не подставлять: этот метод их так не отдаёт.
-5. `python3 export_rentprog.py --status`. Ответ `last_uploadings` дописать в тот же лог. Токен из ответа вырезать.
-
-`PAID=0` при непустом файле загрузку не отменяет: в Метрику уходят и отмены, и незавершённые. Число строк меньше предыдущего лога более чем на 50 % — флаг `sharp_drop` и уведомление. Предыдущего лога нет — флаг не ставить. Загрузку из-за `sharp_drop` не отменять.
-
-CSV в git не коммитить. Колонки файла задаёт скрипт: `id`, `create_date_time`, `client_uniq_id`, `phones_md5`, `order_status`, `revenue`, `currency`. Колонки `Target` нет. Имя цели для этой загрузки не требуется. Цель сайта «бронь» `455466183` — для стратегий Директа, не для этого CSV.
-
-Уведомление — сообщение в чат этого бота. В тексте: имя рутины, дата, флаг (`sharp_drop` или `upload_failed`) и одно предложение, что проверить. Телефоны, имена, хэши и суммы в уведомление не попадают.
+1. `cd /workspace/amigo-direct/metrika-crm && python3 export_rentprog.py --selftest`. Не OK — стоп, флаг `selftest_failed`.
+2. `python3 export_rentprog.py --days 30` без `--upload`.
+3. В лог `amigo-metrika/results/simple_orders/YYYY-MM-DD.log`: `window_days=30`, строк в `metrika_simple_orders_30d.csv` всего и по `PAID` / `IN_PROGRESS` / `CANCELLED`, строк с `emails_md5`. Пустой файл — API Метрики не вызывать, `empty_window=true`.
+4. Строк больше нуля: `python3 export_rentprog.py --upload --i-confirm-upload --upload-path out-YYYY-MM-DD/metrika_simple_orders_30d.csv --merge-mode SAVE`. В лог код ответа; не 200 — `upload_failed` и уведомление.
+5. `python3 export_rentprog.py --status` → `last_uploadings` в лог, токен вырезан.
+6. `sharp_drop`: строк меньше предыдущего лога более чем на 50 % — флаг и уведомление, загрузку не отменять.
 
 ### `conversions_revenue_link`
 
-Берёт `bookings_meta_no_pd.csv` этого запуска. Это файл, который читает `amigo-direct` для выручки и источника. Директ свою копию не пишет.
+После `simple_orders_upload` того же дня. Нет лога загрузки за сегодня — агрегаты не строить, сообщить в чат бота.
 
-Поля строки: `booking_id`, `created`, `state`, `metrika_status`, `client_source` (колонка `source` мета-файла). `revenue` — только при `metrika_status=PAID`, из поля `revenue` мета-файла. Без `PAID` поля `revenue` нет. `CampaignId` не подставлять. Телефонов и хэшей в JSON нет.
+`python3 build_aggregates.py --meta out-YYYY-MM-DD/bookings_meta_no_pd.csv --results <клон>/amigo-metrika/results --upload-log amigo-metrika/results/simple_orders/YYYY-MM-DD.log`
 
-В лог: сколько строк, сколько с `revenue`.
+Пишет два файла (ПД, телефонов и хэшей нет). Коммит — по `brief.md`, только `amigo-metrika/results/`. В лог: строк, строк с `revenue`.
+
+`revenue_rule` (оба файла и колонка `revenue` в CSV Метрики): полная стоимость брони без залога = сумма полей REST RentProg `rental_cost + hours_cost + delivery + delivery_end + equipment + addons_cost + add_drivers_cost + insurance + clean_payment + gas + damage + fine + hours_cost_end + mileage_cost` (аренда, доп. часы, доставка и приём, оборудование, доп. услуги, доп. водители, страховка, мойка, топливо, повреждения, штрафы, пробег). Совпадает с `money.total` карточки брони MCP. Поле REST `total` для этого не годится: иногда не включает страховку, доставку при возврате или мойку, иногда уже включает мойку, иногда хранит сумму до скидки. Сверка 12.12.2026: 298 из 298 неслужебных броней, 382 из 385 вместе со служебными (3 служебные брони, у которых в MCP `total` = 0; в выгрузку они не попадают). В агрегатах выручка — только при `metrika_status=PAID`.
+
+`source_rule`: `client.source`, если заполнен, иначе `booking.source`.
+
+**`results/conversions_revenue/YYYY-MM-DD.json`** (для Директа):
+```
+{ "generated_at": ISO, "window_days": 30, "upload_log": "amigo-metrika/results/simple_orders/YYYY-MM-DD.log",
+  "revenue_rule": "...", "source_rule": "...",
+  "rows": [ { "booking_id": int, "created": "YYYY-MM-DD HH:MM", "state": "<статус RentProg>",
+              "metrika_status": "PAID|IN_PROGRESS|CANCELLED", "client_source": str, "revenue": number|null } ] }
+```
+`revenue` — только у `PAID`, иначе `null`. `CampaignId` не подставлять.
+
+**`results/bookings_by_source/YYYY-MM-DD.json`** (Директ, Авитолог, Маркетолог; только счётчики, без id броней):
+```
+{ "generated_at": ISO, "source_rule": "...", "revenue_rule": "...",
+  "channel_values": { "site": ..., "employee": ..., "other": ..., "mixed": ... },
+  "notes": { "Авито": "нижняя граница ...", "Яндекс (все каналы Яндекса, не только Прокат)": "...", "источник не указан": "..." },
+  "windows": { "7d": W, "30d": W } }
+W = { "days": 7|30, "from": "YYYY-MM-DD HH:MM", "to": "...",
+      "totals": C, "groups": { "Авито": C, "Директ": C, "Яндекс (все каналы Яндекса, не только Прокат)": C,
+        "Карты и справочники": C, "Рекомендации": C, "Сайт без метки": C, "Прочее": C, "источник не указан": C },
+      "by_source": { "<значение источника>": C + { "channel": "site|employee|other|mixed", "channel_counts": {...} } },
+      "share_empty_client_source": 0..1 }
+C = { "bookings", "paid", "in_progress", "cancelled", "revenue_paid" }
+```
+Группы: Авито — «авито»/«avito»; Директ — `direct*`, `rsy*`; «Яндекс» — значение ровно «Яндекс» (не подтверждено как Яндекс Прокат); Карты и справочники — `yabiz*`, `googbiz*`, `googlemap`, `ЯКарты*`, `2Гис*`, `yamaprk*`; Рекомендации — «Рекомендация»; Сайт без метки — `client.source` = Amigorent/Амигорент; «источник не указан» — `client.source` пуст. Имена групп и полей не менять: на них опирается Авитолог.
 
 ### `goals_reference_sync`
 
