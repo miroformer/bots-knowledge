@@ -53,7 +53,7 @@
 
 | Вопрос | Куда |
 |---|---|
-| Почему упала конверсия цели `<goal_id>`? | `amigo-metrika` (Контур А). Если нужен ответ «почему» — ещё `amigo-metrika` (Вебвизор) |
+| Почему упала конверсия цели `<goal_id>`? | `amigo-metrika/instructions.md`, раздел 5. Если нужен ответ «почему» — ещё `amigo-metrika` (Вебвизор) |
 | Какие кампании Директа дают конверсии? | `amigo-direct`. Кампании — его данные. Конверсии он читает из Метрики через `_shared`, свою копию не заводит |
 | Какая кампания приносит выручку, а не просто заявки? | `amigo-direct` (Cost, Clicks) и `amigo-metrika` (Revenue из `conversions_revenue_link`) |
 | Почему выросла цена оплаченной брони? | `amigo-direct` (CostPerConversion по названной модели атрибуции) и `amigo-metrika` (агрегат `conversions_revenue`) |
