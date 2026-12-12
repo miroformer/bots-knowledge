@@ -19,13 +19,13 @@
 
 ## Регулярное
 
-Время — Калининград (UTC+2). Решение владельца 10.12.2026: загрузка раз в неделю (`decisions.md`). Шаги операций — `playbook.md`. Рутины живут в боте; здесь расписание и текст промпта.
+Время — Калининград (UTC+2). Решение владельца 12.12.2026: загрузка и агрегат по понедельникам и четвергам (`decisions.md`; 10.12 было раз в неделю). Шаги операций — `playbook.md`. Рутины живут в боте; здесь расписание и текст промпта.
 
 | Рутина | Расписание | Результат |
 |---|---|---|
 | `goals_reference_sync` | `CRON_TZ=Europe/Kaliningrad 0 4 * * 1` — понедельник 04:00 (05:00 МСК) | `amigo-metrika/results/goals_reference.json` |
-| `simple_orders_upload` | `CRON_TZ=Europe/Kaliningrad 0 6 * * 1` — понедельник 06:00 (07:00 МСК) | `amigo-metrika/results/simple_orders/YYYY-MM-DD.log` |
-| `conversions_revenue_link` | `CRON_TZ=Europe/Kaliningrad 30 6 * * 1` — понедельник сразу после загрузки (около 06:30) | `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
+| `simple_orders_upload` | `CRON_TZ=Europe/Kaliningrad 0 6 * * 1,4` — понедельник и четверг 06:00 (07:00 МСК) | `amigo-metrika/results/simple_orders/YYYY-MM-DD.log` |
+| `conversions_revenue_link` | `CRON_TZ=Europe/Kaliningrad 30 6 * * 1,4` — понедельник и четверг сразу после загрузки (около 06:30) | `amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json` |
 
 Директ читает результат позже: в 09:00 рутина `rentprog`, в 10:00 `direct_weekly_attribution_check` (`amigo-direct/plan.md`).
 
@@ -43,7 +43,7 @@
 
 ### `simple_orders_upload`
 
-- Расписание: `CRON_TZ=Europe/Kaliningrad 0 6 * * 1` — понедельник 06:00
+- Расписание: `CRON_TZ=Europe/Kaliningrad 0 6 * * 1,4` — понедельник и четверг 06:00
 - Время срабатывания: гибкое, ±15 мин
 - Срок: бессрочно
 - Примечание: Окно 30 дней, `merge_mode=SAVE`. Первый боевой запуск — 14.12.2026, до него пробный прогон без загрузки (раздел «Далее»).
@@ -56,14 +56,14 @@
 
 ### `conversions_revenue_link`
 
-- Расписание: `CRON_TZ=Europe/Kaliningrad 30 6 * * 1` — понедельник сразу после загрузки
+- Расписание: `CRON_TZ=Europe/Kaliningrad 30 6 * * 1,4` — понедельник и четверг сразу после загрузки
 - Время срабатывания: гибкое, ±15 мин
 - Срок: бессрочно
 
 Текст рутины:
 
 ````
-Прочитай bots-knowledge/amigo-metrika/playbook.md, раздел «conversions_revenue_link». Выполни его после simple_orders_upload этого понедельника: возьми bookings_meta_no_pd.csv того же запуска и запиши amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json с полями из раздела. Выручка только у строк со статусом PAID. CampaignId не подставляй. Телефонов и хэшей в файле нет. Если лога загрузки за сегодня нет, агрегат не строй и сообщи об этом в чат этого бота. Папку results/ коммить только по правилам из brief.md.
+Прочитай bots-knowledge/amigo-metrika/playbook.md, раздел «conversions_revenue_link». Выполни его после simple_orders_upload этого же дня: возьми bookings_meta_no_pd.csv того же запуска и запиши amigo-metrika/results/conversions_revenue/YYYY-MM-DD.json с полями из раздела. Выручка только у строк со статусом PAID. CampaignId не подставляй. Телефонов и хэшей в файле нет. Если лога загрузки за сегодня нет, агрегат не строй и сообщи об этом в чат этого бота. Папку results/ коммить только по правилам из brief.md.
 ````
 
 ## Разовые даты

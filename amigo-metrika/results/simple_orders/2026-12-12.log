@@ -1,0 +1,23 @@
+# simple_orders_upload — внеплановая загрузка 12.12.2026 (решение владельца 12.12.2026: «Да, сейчас»)
+selftest=OK
+window_days=30
+file=out-2026-12-12/metrika_simple_orders_30d.csv
+rows_total=287
+rows_PAID=193
+rows_IN_PROGRESS=73
+rows_CANCELLED=21
+rows_with_emails_md5=179
+rows_with_phones_md5=285
+clientids clientids_site_bookings=180 clientids_goal_submissions=180 clientids_matched=163 clientids_unmatched=14 clientids_cid_zero=3 clientids_ambiguous=0 clientids_rows_with_client_ids=161 clientids_median_delta_sec=0.13 clientids_logs_window=2026-11-10..2026-12-11
+clientids_skipped=нет
+merge_mode=SAVE
+upload_http=200
+uploading_id=bbc3ce7b-f391-4a4c-914c-0f95d791fccb
+uploading_datetime=2026-12-12 14:27:55
+api_validation_status=PASSED
+elements_count=287
+clientids_rejected=нет
+last_uploadings_http=200
+last_uploadings: 2026-12-12 14:27:55 bbc3ce7b-f391-4a4c-914c-0f95d791fccb PASSED 287; 2026-12-07 09:15:01 dabca660-fc67-4518-b546-519cf4feeab9 PASSED 1438; 2026-11-30 09:21:19 024e7746-49c6-463f-b184-45d73b82d861 PASSED 1567; 2026-11-27 21:45:42 375cfdc6-9556-4a81-ba3c-fc3b790e0a63 PASSED 1605
+sharp_drop: не сравнимо — предыдущие загрузки 27.11/30.11/07.12 шли за 90 дней (1605/1567/1438), эта за 30 дней
+flags: нет (upload_failed нет, empty_window нет, selftest_failed нет)

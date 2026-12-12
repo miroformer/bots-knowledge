@@ -1,0 +1,2385 @@
+{
+ "generated_at": "2026-12-12T14:28:16+02:00",
+ "window_days": 30,
+ "upload_log": "amigo-metrika/results/simple_orders/2026-12-12.log",
+ "revenue_rule": "полная стоимость брони без залога = сумма полей REST RentProg: rental_cost + hours_cost + delivery + delivery_end + equipment + addons_cost + add_drivers_cost + insurance + clean_payment + gas + damage + fine + hours_cost_end + mileage_cost (совпадает с money.total карточки брони); в агрегатах — только при metrika_status=PAID",
+ "source_rule": "client.source if filled, else booking.source",
+ "rows": [
+  {
+   "booking_id": 739168,
+   "created": "2026-11-12 16:21",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Google",
+   "revenue": 7220.0
+  },
+  {
+   "booking_id": 739182,
+   "created": "2026-11-12 16:49",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 5300.01
+  },
+  {
+   "booking_id": 739194,
+   "created": "2026-11-12 17:05",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 739236,
+   "created": "2026-11-12 19:07",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2000.0
+  },
+  {
+   "booking_id": 739276,
+   "created": "2026-11-13 04:05",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 15800.01
+  },
+  {
+   "booking_id": 739290,
+   "created": "2026-11-13 06:58",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 2800.0
+  },
+  {
+   "booking_id": 739306,
+   "created": "2026-11-13 07:37",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 3200.0
+  },
+  {
+   "booking_id": 739358,
+   "created": "2026-11-13 09:23",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4300.0
+  },
+  {
+   "booking_id": 739387,
+   "created": "2026-11-13 09:56",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "2Гис Нев",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 739395,
+   "created": "2026-11-13 10:10",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 19900.0
+  },
+  {
+   "booking_id": 739410,
+   "created": "2026-11-13 10:22",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4900.0
+  },
+  {
+   "booking_id": 739413,
+   "created": "2026-11-13 10:24",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 4200.0
+  },
+  {
+   "booking_id": 739416,
+   "created": "2026-11-13 10:27",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 15200.0
+  },
+  {
+   "booking_id": 739448,
+   "created": "2026-11-13 11:03",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6460.0
+  },
+  {
+   "booking_id": 739465,
+   "created": "2026-11-13 11:45",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 13800.0
+  },
+  {
+   "booking_id": 739514,
+   "created": "2026-11-13 12:54",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Амигорент",
+   "revenue": null
+  },
+  {
+   "booking_id": 739528,
+   "created": "2026-11-13 13:15",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 22500.0
+  },
+  {
+   "booking_id": 739541,
+   "created": "2026-11-13 13:38",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 10000.0
+  },
+  {
+   "booking_id": 739574,
+   "created": "2026-11-13 14:34",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 8700.0
+  },
+  {
+   "booking_id": 739597,
+   "created": "2026-11-13 15:00",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Авито",
+   "revenue": 3200.0
+  },
+  {
+   "booking_id": 739603,
+   "created": "2026-11-13 15:16",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 7500.0
+  },
+  {
+   "booking_id": 739643,
+   "created": "2026-11-13 16:31",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 739685,
+   "created": "2026-11-13 17:45",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2700.0
+  },
+  {
+   "booking_id": 739708,
+   "created": "2026-11-13 18:52",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4900.0
+  },
+  {
+   "booking_id": 739747,
+   "created": "2026-11-13 21:35",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 17000.0
+  },
+  {
+   "booking_id": 739751,
+   "created": "2026-11-13 21:49",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2500.0
+  },
+  {
+   "booking_id": 739764,
+   "created": "2026-11-14 00:09",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 7000.0
+  },
+  {
+   "booking_id": 739854,
+   "created": "2026-11-14 09:56",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 739890,
+   "created": "2026-11-14 10:55",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 13300.0
+  },
+  {
+   "booking_id": 740013,
+   "created": "2026-11-14 13:36",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 7600.0
+  },
+  {
+   "booking_id": 740072,
+   "created": "2026-11-14 15:30",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 39000.0
+  },
+  {
+   "booking_id": 740090,
+   "created": "2026-11-14 15:55",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 22370.0
+  },
+  {
+   "booking_id": 740126,
+   "created": "2026-11-14 17:15",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 740131,
+   "created": "2026-11-14 17:26",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 47400.0
+  },
+  {
+   "booking_id": 740184,
+   "created": "2026-11-14 22:37",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 22200.0
+  },
+  {
+   "booking_id": 740241,
+   "created": "2026-11-15 08:37",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 740284,
+   "created": "2026-11-15 09:43",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 5500.0
+  },
+  {
+   "booking_id": 740323,
+   "created": "2026-11-15 10:45",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 9000.0
+  },
+  {
+   "booking_id": 740324,
+   "created": "2026-11-15 10:47",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 10800.0
+  },
+  {
+   "booking_id": 740358,
+   "created": "2026-11-15 11:29",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 740361,
+   "created": "2026-11-15 11:35",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 740364,
+   "created": "2026-11-15 11:37",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 4400.0
+  },
+  {
+   "booking_id": 740395,
+   "created": "2026-11-15 12:32",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 740401,
+   "created": "2026-11-15 12:49",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 740520,
+   "created": "2026-11-15 18:05",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 740529,
+   "created": "2026-11-15 18:30",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4400.0
+  },
+  {
+   "booking_id": 740643,
+   "created": "2026-11-16 08:51",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 24000.0
+  },
+  {
+   "booking_id": 740662,
+   "created": "2026-11-16 09:20",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 15000.0
+  },
+  {
+   "booking_id": 740666,
+   "created": "2026-11-16 09:26",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 11000.0
+  },
+  {
+   "booking_id": 740681,
+   "created": "2026-11-16 09:43",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 2100.0
+  },
+  {
+   "booking_id": 740682,
+   "created": "2026-11-16 09:44",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 4800.0
+  },
+  {
+   "booking_id": 740743,
+   "created": "2026-11-16 11:10",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Авито",
+   "revenue": 5100.0
+  },
+  {
+   "booking_id": 741015,
+   "created": "2026-11-16 16:14",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 741024,
+   "created": "2026-11-16 16:31",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 7500.0
+  },
+  {
+   "booking_id": 741168,
+   "created": "2026-11-16 20:02",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 741193,
+   "created": "2026-11-17 00:26",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 741277,
+   "created": "2026-11-17 09:00",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 13400.0
+  },
+  {
+   "booking_id": 741371,
+   "created": "2026-11-17 11:50",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 741393,
+   "created": "2026-11-17 12:26",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 741396,
+   "created": "2026-11-17 12:28",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 2550.0
+  },
+  {
+   "booking_id": 741615,
+   "created": "2026-11-17 16:31",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 741973,
+   "created": "2026-11-18 08:02",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 5000.0
+  },
+  {
+   "booking_id": 742066,
+   "created": "2026-11-18 10:27",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 742071,
+   "created": "2026-11-18 10:31",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Google",
+   "revenue": 11400.0
+  },
+  {
+   "booking_id": 742076,
+   "created": "2026-11-18 10:37",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 8000.0
+  },
+  {
+   "booking_id": 742087,
+   "created": "2026-11-18 10:55",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 19000.0
+  },
+  {
+   "booking_id": 742145,
+   "created": "2026-11-18 12:24",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 43000.0
+  },
+  {
+   "booking_id": 742149,
+   "created": "2026-11-18 12:26",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 742183,
+   "created": "2026-11-18 13:10",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 742212,
+   "created": "2026-11-18 14:07",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 742247,
+   "created": "2026-11-18 15:01",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 8000.0
+  },
+  {
+   "booking_id": 742260,
+   "created": "2026-11-18 15:36",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6400.0
+  },
+  {
+   "booking_id": 742283,
+   "created": "2026-11-18 16:08",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 742288,
+   "created": "2026-11-18 16:19",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 742301,
+   "created": "2026-11-18 16:36",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 742367,
+   "created": "2026-11-18 19:11",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 742368,
+   "created": "2026-11-18 19:20",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 742369,
+   "created": "2026-11-18 19:24",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 12600.0
+  },
+  {
+   "booking_id": 742589,
+   "created": "2026-11-19 12:08",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 8000.0
+  },
+  {
+   "booking_id": 742617,
+   "created": "2026-11-19 13:14",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 8400.0
+  },
+  {
+   "booking_id": 742751,
+   "created": "2026-11-19 16:39",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 14700.0
+  },
+  {
+   "booking_id": 742762,
+   "created": "2026-11-19 17:02",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4400.0
+  },
+  {
+   "booking_id": 742817,
+   "created": "2026-11-19 20:45",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 742941,
+   "created": "2026-11-20 06:35",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 742947,
+   "created": "2026-11-20 07:05",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 743115,
+   "created": "2026-11-20 11:41",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 11700.0
+  },
+  {
+   "booking_id": 743138,
+   "created": "2026-11-20 11:56",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "yabiz",
+   "revenue": 13800.0
+  },
+  {
+   "booking_id": 743166,
+   "created": "2026-11-20 12:42",
+   "state": "Отказ клиента",
+   "metrika_status": "CANCELLED",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 743171,
+   "created": "2026-11-20 12:48",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Авито",
+   "revenue": 4300.0
+  },
+  {
+   "booking_id": 743242,
+   "created": "2026-11-20 14:31",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 5700.0
+  },
+  {
+   "booking_id": 743245,
+   "created": "2026-11-20 14:38",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 4200.0
+  },
+  {
+   "booking_id": 743264,
+   "created": "2026-11-20 15:29",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 3000.0
+  },
+  {
+   "booking_id": 743321,
+   "created": "2026-11-20 16:46",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 3800.0
+  },
+  {
+   "booking_id": 743358,
+   "created": "2026-11-20 18:10",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 6900.0
+  },
+  {
+   "booking_id": 743384,
+   "created": "2026-11-20 19:00",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 743657,
+   "created": "2026-11-21 11:32",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 14300.0
+  },
+  {
+   "booking_id": 743668,
+   "created": "2026-11-21 11:43",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2800.0
+  },
+  {
+   "booking_id": 743692,
+   "created": "2026-11-21 12:20",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 743740,
+   "created": "2026-11-21 13:32",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 98000.0
+  },
+  {
+   "booking_id": 743852,
+   "created": "2026-11-21 14:42",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 743909,
+   "created": "2026-11-21 17:33",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 6300.0
+  },
+  {
+   "booking_id": 744047,
+   "created": "2026-11-22 09:13",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6400.0
+  },
+  {
+   "booking_id": 744142,
+   "created": "2026-11-22 11:58",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 7800.0
+  },
+  {
+   "booking_id": 744154,
+   "created": "2026-11-22 12:20",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "yabiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 744166,
+   "created": "2026-11-22 12:43",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 28000.0
+  },
+  {
+   "booking_id": 744190,
+   "created": "2026-11-22 13:37",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 3400.0
+  },
+  {
+   "booking_id": 744205,
+   "created": "2026-11-22 14:06",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Амигорент",
+   "revenue": null
+  },
+  {
+   "booking_id": 744245,
+   "created": "2026-11-22 15:05",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 9500.0
+  },
+  {
+   "booking_id": 744406,
+   "created": "2026-11-22 16:39",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 744479,
+   "created": "2026-11-22 20:49",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 744487,
+   "created": "2026-11-22 22:43",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Амигорент",
+   "revenue": null
+  },
+  {
+   "booking_id": 744654,
+   "created": "2026-11-23 01:39",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "rsy-rf",
+   "revenue": null
+  },
+  {
+   "booking_id": 744682,
+   "created": "2026-11-23 08:02",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 744766,
+   "created": "2026-11-23 10:24",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 5200.0
+  },
+  {
+   "booking_id": 744821,
+   "created": "2026-11-23 11:28",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 7900.0
+  },
+  {
+   "booking_id": 744828,
+   "created": "2026-11-23 11:41",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "2гис Акрополь",
+   "revenue": 2200.0
+  },
+  {
+   "booking_id": 744872,
+   "created": "2026-11-23 13:03",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 3400.0
+  },
+  {
+   "booking_id": 744885,
+   "created": "2026-11-23 13:23",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 744902,
+   "created": "2026-11-23 14:04",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 3000.0
+  },
+  {
+   "booking_id": 744971,
+   "created": "2026-11-23 16:03",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 7000.0
+  },
+  {
+   "booking_id": 744977,
+   "created": "2026-11-23 16:09",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 744995,
+   "created": "2026-11-23 17:15",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6100.0
+  },
+  {
+   "booking_id": 745138,
+   "created": "2026-11-23 21:53",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 6800.0
+  },
+  {
+   "booking_id": 745146,
+   "created": "2026-11-23 23:09",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 745239,
+   "created": "2026-11-24 09:59",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 12000.0
+  },
+  {
+   "booking_id": 745292,
+   "created": "2026-11-24 11:19",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yamaprk-zel",
+   "revenue": 5800.0
+  },
+  {
+   "booking_id": 745321,
+   "created": "2026-11-24 12:23",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 4800.0
+  },
+  {
+   "booking_id": 745326,
+   "created": "2026-11-24 12:25",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 8100.0
+  },
+  {
+   "booking_id": 745362,
+   "created": "2026-11-24 13:15",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 745465,
+   "created": "2026-11-24 16:46",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 3200.0
+  },
+  {
+   "booking_id": 745522,
+   "created": "2026-11-24 21:09",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Амигорент",
+   "revenue": null
+  },
+  {
+   "booking_id": 745535,
+   "created": "2026-11-24 23:39",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 9400.0
+  },
+  {
+   "booking_id": 745626,
+   "created": "2026-11-25 09:28",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 3600.0
+  },
+  {
+   "booking_id": 745635,
+   "created": "2026-11-25 09:48",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 16900.0
+  },
+  {
+   "booking_id": 745639,
+   "created": "2026-11-25 09:50",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 745737,
+   "created": "2026-11-25 12:51",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2000.0
+  },
+  {
+   "booking_id": 745754,
+   "created": "2026-11-25 13:04",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yamaprk-akr",
+   "revenue": 7200.0
+  },
+  {
+   "booking_id": 745762,
+   "created": "2026-11-25 13:15",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 5700.0
+  },
+  {
+   "booking_id": 745888,
+   "created": "2026-11-25 17:21",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 745935,
+   "created": "2026-11-25 20:49",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 3300.0
+  },
+  {
+   "booking_id": 745954,
+   "created": "2026-11-26 00:39",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 7500.0
+  },
+  {
+   "booking_id": 746007,
+   "created": "2026-11-26 08:35",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "direct-MK",
+   "revenue": 4700.0
+  },
+  {
+   "booking_id": 746025,
+   "created": "2026-11-26 09:23",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 746145,
+   "created": "2026-11-26 12:24",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 746253,
+   "created": "2026-11-26 15:20",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Google",
+   "revenue": 6800.0
+  },
+  {
+   "booking_id": 746309,
+   "created": "2026-11-26 17:08",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "ЯКарты Зел",
+   "revenue": 4400.0
+  },
+  {
+   "booking_id": 746319,
+   "created": "2026-11-26 17:27",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 43500.0
+  },
+  {
+   "booking_id": 746550,
+   "created": "2026-11-26 22:20",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 746614,
+   "created": "2026-11-27 08:12",
+   "state": "Отказ клиента",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 746662,
+   "created": "2026-11-27 09:36",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Google",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 746677,
+   "created": "2026-11-27 09:54",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 9000.0
+  },
+  {
+   "booking_id": 746681,
+   "created": "2026-11-27 09:57",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6800.0
+  },
+  {
+   "booking_id": 746723,
+   "created": "2026-11-27 10:55",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "ЯКарты Зел",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 746731,
+   "created": "2026-11-27 11:11",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 30000.0
+  },
+  {
+   "booking_id": 746921,
+   "created": "2026-11-27 16:32",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 3400.0
+  },
+  {
+   "booking_id": 747148,
+   "created": "2026-11-27 19:33",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 16400.0
+  },
+  {
+   "booking_id": 747159,
+   "created": "2026-11-27 20:15",
+   "state": "Отказ клиента",
+   "metrika_status": "CANCELLED",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 747161,
+   "created": "2026-11-27 20:28",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 747327,
+   "created": "2026-11-28 12:22",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Авито",
+   "revenue": 13000.0
+  },
+  {
+   "booking_id": 747489,
+   "created": "2026-11-28 19:30",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 10700.0
+  },
+  {
+   "booking_id": 747507,
+   "created": "2026-11-28 21:28",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "vseprokaty.ru",
+   "revenue": 3400.0
+  },
+  {
+   "booking_id": 747757,
+   "created": "2026-11-29 09:53",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 14000.0
+  },
+  {
+   "booking_id": 747766,
+   "created": "2026-11-29 10:11",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 747801,
+   "created": "2026-11-29 11:24",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 747853,
+   "created": "2026-11-29 13:35",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 747887,
+   "created": "2026-11-29 14:38",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 7200.0
+  },
+  {
+   "booking_id": 747948,
+   "created": "2026-11-29 17:03",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Google",
+   "revenue": 8100.0
+  },
+  {
+   "booking_id": 747970,
+   "created": "2026-11-29 18:16",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6900.0
+  },
+  {
+   "booking_id": 748000,
+   "created": "2026-11-29 23:05",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 748076,
+   "created": "2026-11-30 08:43",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2700.0
+  },
+  {
+   "booking_id": 748132,
+   "created": "2026-11-30 10:11",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 60000.0
+  },
+  {
+   "booking_id": 748161,
+   "created": "2026-11-30 10:58",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 16800.02
+  },
+  {
+   "booking_id": 748166,
+   "created": "2026-11-30 11:00",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Рекомендация",
+   "revenue": null
+  },
+  {
+   "booking_id": 748176,
+   "created": "2026-11-30 11:21",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4300.0
+  },
+  {
+   "booking_id": 748177,
+   "created": "2026-11-30 11:23",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "ЯКарты Зел",
+   "revenue": 3300.0
+  },
+  {
+   "booking_id": 748208,
+   "created": "2026-11-30 12:05",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "2Гис Нев",
+   "revenue": 10500.0
+  },
+  {
+   "booking_id": 748235,
+   "created": "2026-11-30 12:46",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googlemap",
+   "revenue": null
+  },
+  {
+   "booking_id": 748349,
+   "created": "2026-11-30 13:48",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 7000.0
+  },
+  {
+   "booking_id": 748358,
+   "created": "2026-11-30 14:07",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 4600.0
+  },
+  {
+   "booking_id": 748366,
+   "created": "2026-11-30 14:16",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 7100.0
+  },
+  {
+   "booking_id": 748380,
+   "created": "2026-11-30 14:38",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 748393,
+   "created": "2026-11-30 14:54",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 748405,
+   "created": "2026-11-30 15:15",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 16800.0
+  },
+  {
+   "booking_id": 748440,
+   "created": "2026-11-30 16:39",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 7400.0
+  },
+  {
+   "booking_id": 748453,
+   "created": "2026-11-30 17:12",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Рекомендация",
+   "revenue": null
+  },
+  {
+   "booking_id": 748454,
+   "created": "2026-11-30 17:18",
+   "state": "Отказ клиента",
+   "metrika_status": "CANCELLED",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 748556,
+   "created": "2026-12-01 07:20",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 46700.0
+  },
+  {
+   "booking_id": 748627,
+   "created": "2026-12-01 09:52",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Авито",
+   "revenue": 4000.0
+  },
+  {
+   "booking_id": 748651,
+   "created": "2026-12-01 10:40",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 748689,
+   "created": "2026-12-01 11:53",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 10300.0
+  },
+  {
+   "booking_id": 748694,
+   "created": "2026-12-01 11:58",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2700.0
+  },
+  {
+   "booking_id": 748744,
+   "created": "2026-12-01 13:20",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 2000.0
+  },
+  {
+   "booking_id": 748832,
+   "created": "2026-12-01 15:47",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 1500.0
+  },
+  {
+   "booking_id": 748944,
+   "created": "2026-12-01 22:27",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 4800.0
+  },
+  {
+   "booking_id": 749097,
+   "created": "2026-12-02 09:02",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-akr",
+   "revenue": 9400.0
+  },
+  {
+   "booking_id": 749114,
+   "created": "2026-12-02 09:25",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 749131,
+   "created": "2026-12-02 09:53",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 749225,
+   "created": "2026-12-02 11:59",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 749342,
+   "created": "2026-12-02 14:52",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Авито",
+   "revenue": 8300.0
+  },
+  {
+   "booking_id": 749357,
+   "created": "2026-12-02 15:20",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 3700.0
+  },
+  {
+   "booking_id": 749409,
+   "created": "2026-12-02 17:18",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 10000.0
+  },
+  {
+   "booking_id": 749756,
+   "created": "2026-12-03 12:01",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 12400.0
+  },
+  {
+   "booking_id": 749762,
+   "created": "2026-12-03 12:13",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 9200.0
+  },
+  {
+   "booking_id": 749801,
+   "created": "2026-12-03 13:23",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 18500.0
+  },
+  {
+   "booking_id": 749807,
+   "created": "2026-12-03 13:48",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "ЯКарты Зел",
+   "revenue": 12000.0
+  },
+  {
+   "booking_id": 749825,
+   "created": "2026-12-03 14:31",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 13400.0
+  },
+  {
+   "booking_id": 749879,
+   "created": "2026-12-03 16:18",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 749896,
+   "created": "2026-12-03 16:40",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 10700.0
+  },
+  {
+   "booking_id": 749960,
+   "created": "2026-12-03 20:15",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2446.0
+  },
+  {
+   "booking_id": 749970,
+   "created": "2026-12-03 21:50",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 750096,
+   "created": "2026-12-04 08:13",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "yabiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 750112,
+   "created": "2026-12-04 08:50",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 750169,
+   "created": "2026-12-04 10:23",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4800.0
+  },
+  {
+   "booking_id": 750272,
+   "created": "2026-12-04 13:53",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 5100.0
+  },
+  {
+   "booking_id": 750482,
+   "created": "2026-12-04 17:34",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 2500.0
+  },
+  {
+   "booking_id": 750722,
+   "created": "2026-12-05 09:07",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2500.0
+  },
+  {
+   "booking_id": 750724,
+   "created": "2026-12-05 09:09",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2000.0
+  },
+  {
+   "booking_id": 750726,
+   "created": "2026-12-05 09:13",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 5700.0
+  },
+  {
+   "booking_id": 750735,
+   "created": "2026-12-05 09:34",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 12600.0
+  },
+  {
+   "booking_id": 750754,
+   "created": "2026-12-05 10:03",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 16000.0
+  },
+  {
+   "booking_id": 750756,
+   "created": "2026-12-05 10:04",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 16000.0
+  },
+  {
+   "booking_id": 750759,
+   "created": "2026-12-05 10:09",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 8000.0
+  },
+  {
+   "booking_id": 750771,
+   "created": "2026-12-05 10:31",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 750793,
+   "created": "2026-12-05 11:12",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 5100.0
+  },
+  {
+   "booking_id": 751107,
+   "created": "2026-12-05 16:51",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 751109,
+   "created": "2026-12-05 16:52",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 14900.0
+  },
+  {
+   "booking_id": 751118,
+   "created": "2026-12-05 17:12",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 751180,
+   "created": "2026-12-05 20:51",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 751525,
+   "created": "2026-12-06 10:17",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 751553,
+   "created": "2026-12-06 11:26",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 9800.0
+  },
+  {
+   "booking_id": 751624,
+   "created": "2026-12-06 14:21",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "yabiz",
+   "revenue": 12000.0
+  },
+  {
+   "booking_id": 751626,
+   "created": "2026-12-06 14:28",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 751677,
+   "created": "2026-12-06 16:26",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Амигорент",
+   "revenue": null
+  },
+  {
+   "booking_id": 751680,
+   "created": "2026-12-06 16:35",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Амигорент",
+   "revenue": null
+  },
+  {
+   "booking_id": 751685,
+   "created": "2026-12-06 16:51",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 19000.0
+  },
+  {
+   "booking_id": 751714,
+   "created": "2026-12-06 18:34",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 6700.0
+  },
+  {
+   "booking_id": 751747,
+   "created": "2026-12-07 02:56",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 751982,
+   "created": "2026-12-07 10:48",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 5800.0
+  },
+  {
+   "booking_id": 752139,
+   "created": "2026-12-07 14:27",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Амигорент",
+   "revenue": 4500.0
+  },
+  {
+   "booking_id": 752190,
+   "created": "2026-12-07 16:16",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4600.0
+  },
+  {
+   "booking_id": 752197,
+   "created": "2026-12-07 16:22",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 752216,
+   "created": "2026-12-07 17:21",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "rsy-rf",
+   "revenue": null
+  },
+  {
+   "booking_id": 752354,
+   "created": "2026-12-07 22:57",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 752470,
+   "created": "2026-12-08 07:43",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 6600.0
+  },
+  {
+   "booking_id": 752515,
+   "created": "2026-12-08 09:33",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 752539,
+   "created": "2026-12-08 10:13",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 7200.0
+  },
+  {
+   "booking_id": 752568,
+   "created": "2026-12-08 11:00",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 11200.0
+  },
+  {
+   "booking_id": 752599,
+   "created": "2026-12-08 11:53",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "yabiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 752602,
+   "created": "2026-12-08 12:07",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "yabiz-nev",
+   "revenue": 24500.0
+  },
+  {
+   "booking_id": 752604,
+   "created": "2026-12-08 12:08",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 13500.0
+  },
+  {
+   "booking_id": 752653,
+   "created": "2026-12-08 13:17",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "googbiz-nev",
+   "revenue": 3600.0
+  },
+  {
+   "booking_id": 752663,
+   "created": "2026-12-08 13:33",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 752694,
+   "created": "2026-12-08 14:44",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "ЯКарты Зел",
+   "revenue": 2700.0
+  },
+  {
+   "booking_id": 752726,
+   "created": "2026-12-08 15:53",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 11100.0
+  },
+  {
+   "booking_id": 752756,
+   "created": "2026-12-08 16:59",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 752793,
+   "created": "2026-12-08 18:17",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "yabiz",
+   "revenue": null
+  },
+  {
+   "booking_id": 752812,
+   "created": "2026-12-08 19:50",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 752980,
+   "created": "2026-12-09 08:45",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 753016,
+   "created": "2026-12-09 09:40",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 11700.0
+  },
+  {
+   "booking_id": 753051,
+   "created": "2026-12-09 10:35",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 753055,
+   "created": "2026-12-09 10:45",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 5600.0
+  },
+  {
+   "booking_id": 753119,
+   "created": "2026-12-09 12:39",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 753133,
+   "created": "2026-12-09 13:09",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 753181,
+   "created": "2026-12-09 14:17",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 13000.0
+  },
+  {
+   "booking_id": 753192,
+   "created": "2026-12-09 14:37",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 3800.0
+  },
+  {
+   "booking_id": 753198,
+   "created": "2026-12-09 14:53",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 753202,
+   "created": "2026-12-09 15:04",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "ЯндексДрайв",
+   "revenue": 6300.0
+  },
+  {
+   "booking_id": 753287,
+   "created": "2026-12-09 18:07",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 6900.0
+  },
+  {
+   "booking_id": 753318,
+   "created": "2026-12-09 20:14",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "yabiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 753390,
+   "created": "2026-12-10 08:07",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Авито",
+   "revenue": null
+  },
+  {
+   "booking_id": 753530,
+   "created": "2026-12-10 09:54",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Рекомендация",
+   "revenue": 32700.0
+  },
+  {
+   "booking_id": 753549,
+   "created": "2026-12-10 10:25",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "direct-brand",
+   "revenue": null
+  },
+  {
+   "booking_id": 753586,
+   "created": "2026-12-10 11:14",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Google",
+   "revenue": 19900.0
+  },
+  {
+   "booking_id": 753631,
+   "created": "2026-12-10 12:31",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2400.0
+  },
+  {
+   "booking_id": 753632,
+   "created": "2026-12-10 12:32",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 16000.0
+  },
+  {
+   "booking_id": 753633,
+   "created": "2026-12-10 12:34",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4800.0
+  },
+  {
+   "booking_id": 753649,
+   "created": "2026-12-10 13:04",
+   "state": "Отъездила",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 1500.0
+  },
+  {
+   "booking_id": 753663,
+   "created": "2026-12-10 13:25",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "direct-rf",
+   "revenue": null
+  },
+  {
+   "booking_id": 753745,
+   "created": "2026-12-10 16:36",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 753769,
+   "created": "2026-12-10 17:38",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 753827,
+   "created": "2026-12-10 21:37",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 753913,
+   "created": "2026-12-11 09:00",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 8100.0
+  },
+  {
+   "booking_id": 754010,
+   "created": "2026-12-11 11:38",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 754083,
+   "created": "2026-12-11 13:31",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Amigorent",
+   "revenue": null
+  },
+  {
+   "booking_id": 754114,
+   "created": "2026-12-11 14:16",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 4600.0
+  },
+  {
+   "booking_id": 754226,
+   "created": "2026-12-11 18:08",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "googbiz-nev",
+   "revenue": null
+  },
+  {
+   "booking_id": 754429,
+   "created": "2026-12-11 23:34",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Amigorent",
+   "revenue": 4200.0
+  },
+  {
+   "booking_id": 754464,
+   "created": "2026-12-12 07:31",
+   "state": "Отмена",
+   "metrika_status": "CANCELLED",
+   "client_source": "Сотрудник",
+   "revenue": null
+  },
+  {
+   "booking_id": 754499,
+   "created": "2026-12-12 09:11",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 7100.0
+  },
+  {
+   "booking_id": 754533,
+   "created": "2026-12-12 10:34",
+   "state": "В обработке",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 754536,
+   "created": "2026-12-12 10:40",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 754554,
+   "created": "2026-12-12 11:13",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 2000.0
+  },
+  {
+   "booking_id": 754557,
+   "created": "2026-12-12 11:23",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 3400.0
+  },
+  {
+   "booking_id": 754593,
+   "created": "2026-12-12 12:30",
+   "state": "Новая",
+   "metrika_status": "IN_PROGRESS",
+   "client_source": "Яндекс",
+   "revenue": null
+  },
+  {
+   "booking_id": 754598,
+   "created": "2026-12-12 12:40",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 20300.0
+  },
+  {
+   "booking_id": 754628,
+   "created": "2026-12-12 13:34",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Сотрудник",
+   "revenue": 41999.93
+  },
+  {
+   "booking_id": 754638,
+   "created": "2026-12-12 13:54",
+   "state": "Активная",
+   "metrika_status": "PAID",
+   "client_source": "Яндекс",
+   "revenue": 5500.0
+  }
+ ]
+}
