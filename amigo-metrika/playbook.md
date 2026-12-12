@@ -22,12 +22,12 @@ Id счётчика `48045371`, ключ Рентпрог и токен Метр
 
 Скрипт и файлы: `/workspace/amigo-direct/metrika-crm/` (`export_rentprog.py`, `build_aggregates.py`). Выход — `out-YYYY-MM-DD/` рядом со скриптом, вне git.
 
-Колонки CSV: `id`, `create_date_time` (Europe/Kaliningrad = пояс счётчика), `client_uniq_id`, `phones_md5`, `emails_md5`, `order_status`, `revenue`, `currency`. Строка попадает в файл, если есть телефон или почта. `revenue` — по `revenue_rule` (ниже), у `CANCELLED` пусто.
+Колонки CSV: `id`, `create_date_time` (Europe/Kaliningrad = пояс счётчика), `client_uniq_id`, `client_ids`, `phones_md5`, `emails_md5`, `order_status`, `revenue`, `currency`. Строка попадает в файл, если есть телефон или почта. `revenue` — по `revenue_rule` (ниже), у `CANCELLED` пусто. `client_ids` — ClientID посетителя Метрики для броней, созданных сайтом (`booking.source == "Amigorent"`), решение владельца 12.12.2026; у остальных строк пусто. Скрипт берёт визиты через Logs API за окно выгрузки + 2 дня (дата окончания — вчера), находит срабатывания цели «Успешная отправка бронирования» (455466183) и сопоставляет бронь с ближайшим срабатыванием в пределах ±10 с; время в логе читается как UTC+3 (не пояс счётчика). ClientID 0 пропускается; если два разных ClientID отличаются от лучшего меньше чем на 1 с — бронь пропускается; один ClientID у нескольких броней допустим. Запрос Logs API всегда удаляется (`clean`). Если Logs API недоступен, совпадений нет или медиана дельт вне ±2 с, CSV пишется без значений `client_ids`, печатается `clientids_skipped=<причина>`, а загрузка идёт как обычно по телефонам и почтам. Отключить подбор: `--no-client-ids`.
 
 Порядок:
 1. `cd /workspace/amigo-direct/metrika-crm && python3 export_rentprog.py --selftest`. Не OK — стоп, флаг `selftest_failed`.
 2. `python3 export_rentprog.py --days 30` без `--upload`.
-3. В лог `amigo-metrika/results/simple_orders/YYYY-MM-DD.log`: `window_days=30`, строк в `metrika_simple_orders_30d.csv` всего и по `PAID` / `IN_PROGRESS` / `CANCELLED`, строк с `emails_md5`. Пустой файл — API Метрики не вызывать, `empty_window=true`.
+3. В лог `amigo-metrika/results/simple_orders/YYYY-MM-DD.log`: `window_days=30`, строк в `metrika_simple_orders_30d.csv` всего и по `PAID` / `IN_PROGRESS` / `CANCELLED`, строк с `emails_md5`. Пустой файл — API Метрики не вызывать, `empty_window=true`. Строку вывода `clientids …` записать как есть; `clientids_skipped=<причина>` — флаг и уведомление, загрузку не отменять. ClientID в лог не писать.
 4. Строк больше нуля: `python3 export_rentprog.py --upload --i-confirm-upload --upload-path out-YYYY-MM-DD/metrika_simple_orders_30d.csv --merge-mode SAVE`. В лог код ответа; не 200 — `upload_failed` и уведомление.
 5. `python3 export_rentprog.py --status` → `last_uploadings` в лог, токен вырезан.
 6. `sharp_drop`: строк меньше предыдущего лога более чем на 50 % — флаг и уведомление, загрузку не отменять.
