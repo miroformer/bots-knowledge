@@ -46,14 +46,14 @@ Id счётчика `48045371`, ключ Рентпрог и токен Метр
 
 `revenue_rule` (оба файла и колонка `revenue` в CSV Метрики): полная стоимость брони без залога = сумма полей REST RentProg `rental_cost + hours_cost + delivery + delivery_end + equipment + addons_cost + add_drivers_cost + insurance + clean_payment + gas + damage + fine + hours_cost_end + mileage_cost` (аренда, доп. часы, доставка и приём, оборудование, доп. услуги, доп. водители, страховка, мойка, топливо, повреждения, штрафы, пробег). Совпадает с `money.total` карточки брони MCP. Поле REST `total` для этого не годится: иногда не включает страховку, доставку при возврате или мойку, иногда уже включает мойку, иногда хранит сумму до скидки. Сверка 12.12.2026: 298 из 298 неслужебных броней, 382 из 385 вместе со служебными (3 служебные брони, у которых в MCP `total` = 0; в выгрузку они не попадают). В агрегатах выручка — только при `metrika_status=PAID`.
 
-`source_rule`: `client.source`, если заполнен, иначе `booking.source`.
+`source_rule` (с 13.12.2026): `client.source` (техническая метка с сайта, затем ручное значение); если пусто — канал `booking.source`: Amigorent → «Сайт без метки», vseprokaty.ru → своя группа, Сотрудник → «источник не указан». «Яндекс»/«Google» без технической метки → «Яндекс (не уточнено)» / «Google (не уточнено)».
 
 **`results/conversions_revenue/YYYY-MM-DD.json`** (для Директа):
 ```
 { "generated_at": ISO, "window_days": 30, "upload_log": "amigo-metrika/results/simple_orders/YYYY-MM-DD.log",
   "revenue_rule": "...", "source_rule": "...",
   "rows": [ { "booking_id": int, "created": "YYYY-MM-DD HH:MM", "state": "<статус RentProg>",
-              "metrika_status": "PAID|IN_PROGRESS|CANCELLED", "client_source": str, "revenue": number|null } ] }
+              "metrika_status": "PAID|IN_PROGRESS|CANCELLED", "client_source": str, "source_group": str, "direct_campaign": str|null, "revenue": number|null } ] }
 ```
 `revenue` — только у `PAID`, иначе `null`. `CampaignId` не подставлять.
 
@@ -61,16 +61,17 @@ Id счётчика `48045371`, ключ Рентпрог и токен Метр
 ```
 { "generated_at": ISO, "source_rule": "...", "revenue_rule": "...",
   "channel_values": { "site": ..., "employee": ..., "other": ..., "mixed": ... },
-  "notes": { "Авито": "нижняя граница ...", "Яндекс (все каналы Яндекса, не только Прокат)": "...", "источник не указан": "..." },
+  "notes": { "Авито": "нижняя граница ...", "Яндекс (не уточнено)": "...", "Google (не уточнено)": "...", "Директ": "...", "источник не указан": "..." },
   "windows": { "7d": W, "30d": W } }
 W = { "days": 7|30, "from": "YYYY-MM-DD HH:MM", "to": "...",
-      "totals": C, "groups": { "Авито": C, "Директ": C, "Яндекс (все каналы Яндекса, не только Прокат)": C,
-        "Карты и справочники": C, "Рекомендации": C, "Сайт без метки": C, "Прочее": C, "источник не указан": C },
+      "totals": C, "groups": { "Авито": C, "Директ": C, "Яндекс (не уточнено)": C, "Google (не уточнено)": C,
+        "Карты и справочники": C, "2ГИС": C, "Рекомендации": C, "Сайт без метки": C, "vseprokaty.ru": C, "Прочее": C, "источник не указан": C },
+      "direct_campaigns": { "direct-mk|direct|direct-brand|direct-rf|direct-rt|rsy-rf|rsy-kld|Директ: прочее": C + { "campaign_id", "campaign_name", "label" } },
       "by_source": { "<значение источника>": C + { "channel": "site|employee|other|mixed", "channel_counts": {...} } },
       "share_empty_client_source": 0..1 }
 C = { "bookings", "paid", "in_progress", "cancelled", "revenue_paid" }
 ```
-Группы: Авито — «авито»/«avito»; Директ — `direct*`, `rsy*`; «Яндекс» — значение ровно «Яндекс» (не подтверждено как Яндекс Прокат); Карты и справочники — `yabiz*`, `googbiz*`, `googlemap`, `ЯКарты*`, `2Гис*`, `yamaprk*`; Рекомендации — «Рекомендация»; Сайт без метки — `client.source` = Amigorent/Амигорент; «источник не указан» — `client.source` пуст. Имена групп и полей не менять: на них опирается Авитолог.
+Группы (с 13.12.2026): Авито — «авито»/«avito»; Директ — метки `direct*`, `rsy*`; «Яндекс (не уточнено)» — «Яндекс»/«Yandex» без технической метки (любое написание), в Директ, Карты и Поиск не относится; «Google (не уточнено)» — «Google»/«Гугл» без технической метки; Карты и справочники — `yabiz*`, `googbiz*`, `googlemap`, `ЯКарты*`, `yamaprk*`; 2ГИС — `2gis*`, «2Гис*»; Рекомендации — «Рекомендация»; Сайт без метки — Amigorent/Амигорент/Сайт/website и бронь с каналом Amigorent при пустом `client.source`; vseprokaty.ru — метка или канал; «источник не указан» — `client.source` пуст и канал «Сотрудник». Директ по кампаниям (`direct_campaigns`): `direct-MK` → «Amigo МК от 27.11.24» (116164014), `direct` → Поиск (118451722), `direct-brand` → Бренд (716793412), `direct-rf` → Туристы РФ (716826933), `direct-rt` → Ретаргет (717019733), `rsy-rf` → Сети-РФ (705260591), `rsy-kld` → Сети-Кгд (45014174), остальные → «Директ: прочее». Переименование «Яндекс (все каналы Яндекса, не только Прокат)» → «Яндекс (не уточнено)»: потребителям (Авитолог, Директ, Маркетолог) обновить ключ. Остальные имена групп и полей не менять.
 
 ### `goals_reference_sync`
 
