@@ -1,0 +1,25 @@
+# simple_orders_upload — плановая загрузка 14.12.2026 (понедельник)
+selftest=OK
+window_days=30
+file=out-2026-12-14/metrika_simple_orders_30d.csv
+rows_total=276
+rows_PAID=180
+rows_IN_PROGRESS=75
+rows_CANCELLED=21
+rows_with_emails_md5=173
+rows_with_phones_md5=274
+clientids clientids_site_bookings=177 clientids_goal_submissions=182 clientids_matched=166 clientids_unmatched=8 clientids_cid_zero=3 clientids_ambiguous=0 clientids_rows_with_client_ids=164 clientids_median_delta_sec=0.13 clientids_logs_window=2026-11-12..2026-12-13
+clientids_skipped=нет
+webvisor rows=79 PAID=35 IN_PROGRESS=38 CANCELLED=6 site_bookings=86 unmatched=6 cid_zero=1 ambiguous=0 median_delta_sec=0.103 file=/workspace/amigo-metrika-data/webvisor/site_bookings_clientids_15d.csv
+webvisor_skipped=нет
+merge_mode=SAVE
+upload_http=200
+uploading_id=50dd86e4-c649-44ab-a70b-75fafa072cff
+uploading_datetime=2026-12-14 06:02:47
+api_validation_status=PASSED
+elements_count=276
+clientids_rejected=нет
+last_uploadings_http=200
+last_uploadings: 2026-12-14 06:02:47 50dd86e4-c649-44ab-a70b-75fafa072cff PASSED 276; 2026-12-12 14:27:55 bbc3ce7b-f391-4a4c-914c-0f95d791fccb PASSED 287; 2026-12-07 09:15:01 dabca660-fc67-4518-b546-519cf4feeab9 PASSED 1438; 2026-11-30 09:21:19 024e7746-49c6-463f-b184-45d73b82d861 PASSED 1567; 2026-11-27 21:45:42 375cfdc6-9556-4a81-ba3c-fc3b790e0a63 PASSED 1605
+sharp_drop: нет — 276 строк против 287 в логе 12.12.2026 (окно 30 дней), снижение около 4 %
+flags: нет (upload_failed нет, empty_window нет, selftest_failed нет, clientids_skipped нет, clientids_rejected нет, webvisor_skipped нет, sharp_drop нет)
