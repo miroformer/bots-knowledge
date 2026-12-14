@@ -135,4 +135,4 @@
 
 Также в корне `/workspace/amigo-direct/` лежат предложения и скриншоты кабинета (accounting, calltracking, creative-plan, minus-phrases, yandex-direct-playbook и др.) — рабочие материалы, не канон. `/workspace/amigo-monitor/README.md` — процедура съёма конкурентов (другой бот).
 
-Код выгрузки дублируется в репо `miroformer/amigorent`, `scripts/metrika-crm/`. Git направления: клон на Mac владельца `/Users/ac/Projects/bots-knowledge` (общий; коммитить явными путями `git commit -- amigo-direct/`, без `add -A`, force и `reset --hard`). Клон `/workspace/bots-knowledge` на боксе, если есть, по `migration.md` устарел — не использовать.
+Код выгрузки дублируется в репо `miroformer/amigorent`, `scripts/metrika-crm/`. Git направления: пишем в GitHub напрямую (`_global/README.md`, «Работа с git»; решение владельца 14.12.2026) — из своего клона на боксе, через `gh` или из клона на Mac владельца; коммитить только `amigo-direct/`, без `add -A`, force и `reset --hard`. Клон `/workspace/bots-knowledge` на боксе, если есть, по `migration.md` устарел — не использовать.
