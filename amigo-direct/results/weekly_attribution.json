@@ -1,0 +1,668 @@
+{
+  "query_intent": "Недельная сверка моделей атрибуции LC и LSCCD: ConversionRate и Revenue по кампаниям Директа a-c01",
+  "run": {
+    "type": "manual_rerun",
+    "run_date": "2026-12-15",
+    "note": "Ручной перезапуск 15.12.2026 пропущенной рутины direct_weekly_attribution_check (плановый запуск 14.12 не прошёл: требовался Mac). Разрешено владельцем."
+  },
+  "request": {
+    "endpoint": "https://api.direct.yandex.com/json/v501/reports",
+    "params": {
+      "ReportType": "CAMPAIGN_PERFORMANCE_REPORT",
+      "DateRangeType": "CUSTOM_DATE",
+      "DateFrom": "2026-12-07",
+      "DateTo": "2026-12-13",
+      "Goals": [
+        "153002398",
+        "223261402",
+        "455466183",
+        "704265277",
+        "704265282"
+      ],
+      "AttributionModels": [
+        "LC",
+        "LSCCD"
+      ],
+      "FieldNames": [
+        "CampaignId",
+        "CampaignName",
+        "Impressions",
+        "Clicks",
+        "Cost",
+        "ConversionRate",
+        "Revenue"
+      ],
+      "IncludeVAT": "YES",
+      "Format": "TSV"
+    }
+  },
+  "api_response_summary": {
+    "rows": 8,
+    "date_range": "2026-12-07..2026-12-13",
+    "attribution_model": "LC и LSCCD отдельными столбцами, не усреднялись"
+  },
+  "goals_source": "amigo-metrika/results/goals_reference.json, поля id и name (все пять целей есть в файле)",
+  "campaigns": [
+    {
+      "campaign_id": 45014174,
+      "campaign_name": "Амиго-сети-Калининград",
+      "impressions": 35794,
+      "clicks": 15,
+      "cost_rub": 1586,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": 6.67,
+            "LSCCD": 6.67
+          },
+          "Revenue": {
+            "LC": 1000,
+            "LSCCD": 1000
+          },
+          "divergence_over_15": false
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": 6.67,
+            "LSCCD": 6.67
+          },
+          "Revenue": {
+            "LC": 4800,
+            "LSCCD": 4800
+          },
+          "divergence_over_15": false
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": false
+    },
+    {
+      "campaign_id": 88688293,
+      "campaign_name": "Яндекс.Услуги",
+      "impressions": 19,
+      "clicks": 0,
+      "cost_rub": 0,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": false
+    },
+    {
+      "campaign_id": 116164014,
+      "campaign_name": "Amigo МК от 27.11.24 - Калининград",
+      "impressions": 11513,
+      "clicks": 45,
+      "cost_rub": 3233,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": 2.22,
+            "LSCCD": 2.22
+          },
+          "Revenue": {
+            "LC": 50,
+            "LSCCD": 50
+          },
+          "divergence_over_15": false
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": 2.22
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": 300
+          },
+          "divergence_over_15": null,
+          "note": "в одной ячейке нет числа, правило флага не применено"
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": 2.22,
+            "LSCCD": 2.22
+          },
+          "Revenue": {
+            "LC": 2000,
+            "LSCCD": 2000
+          },
+          "divergence_over_15": false
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": 2.22,
+            "LSCCD": 2.22
+          },
+          "Revenue": {
+            "LC": 5100,
+            "LSCCD": 5100
+          },
+          "divergence_over_15": false
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": 2.22,
+            "LSCCD": 2.22
+          },
+          "Revenue": {
+            "LC": 2700,
+            "LSCCD": 2700
+          },
+          "divergence_over_15": false
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": true
+    },
+    {
+      "campaign_id": 118451722,
+      "campaign_name": "Amigo-Поиск-Калининград",
+      "impressions": 3886,
+      "clicks": 79,
+      "cost_rub": 10092.98,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": 3.8
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": 600
+          },
+          "divergence_over_15": null,
+          "note": "в одной ячейке нет числа, правило флага не применено"
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": 1.27
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": 1400
+          },
+          "divergence_over_15": null,
+          "note": "в одной ячейке нет числа, правило флага не применено"
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": 1.27
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": 30800
+          },
+          "divergence_over_15": null,
+          "note": "в одной ячейке нет числа, правило флага не применено"
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": 1.27
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": 30800
+          },
+          "divergence_over_15": null,
+          "note": "в одной ячейке нет числа, правило флага не применено"
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": true
+    },
+    {
+      "campaign_id": 705260591,
+      "campaign_name": "Амиго-сети-РФ",
+      "impressions": 3589,
+      "clicks": 37,
+      "cost_rub": 1464,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": 2.7,
+            "LSCCD": 2.7
+          },
+          "Revenue": {
+            "LC": 200,
+            "LSCCD": 200
+          },
+          "divergence_over_15": false
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": 2.7,
+            "LSCCD": 2.7
+          },
+          "Revenue": {
+            "LC": 1000,
+            "LSCCD": 1000
+          },
+          "divergence_over_15": false
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": 2.7,
+            "LSCCD": 2.7
+          },
+          "Revenue": {
+            "LC": 11100,
+            "LSCCD": 11100
+          },
+          "divergence_over_15": false
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": false
+    },
+    {
+      "campaign_id": 716793412,
+      "campaign_name": "Бренд Амиго",
+      "impressions": 801,
+      "clicks": 37,
+      "cost_rub": 1064.63,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": 2.7,
+            "LSCCD": 2.7
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": 13.51,
+            "LSCCD": 13.51
+          },
+          "Revenue": {
+            "LC": 7000,
+            "LSCCD": 7000
+          },
+          "divergence_over_15": false
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": 13.51,
+            "LSCCD": 13.51
+          },
+          "Revenue": {
+            "LC": 93585,
+            "LSCCD": 93585
+          },
+          "divergence_over_15": false
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": 2.7,
+            "LSCCD": 2.7
+          },
+          "Revenue": {
+            "LC": 11700,
+            "LSCCD": 11700
+          },
+          "divergence_over_15": false
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": false
+    },
+    {
+      "campaign_id": 716826933,
+      "campaign_name": "Поиск | Туристы | Остальная РФ",
+      "impressions": 1092,
+      "clicks": 67,
+      "cost_rub": 4845.46,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": 1.49,
+            "LSCCD": 1.49
+          },
+          "Revenue": {
+            "LC": 1400,
+            "LSCCD": 1400
+          },
+          "divergence_over_15": false
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": 1.49,
+            "LSCCD": 1.49
+          },
+          "Revenue": {
+            "LC": 6900,
+            "LSCCD": 6900
+          },
+          "divergence_over_15": false
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": false
+    },
+    {
+      "campaign_id": 717019733,
+      "campaign_name": "Сети | РФ | Ретаргет посетителей | Макс. конверсий",
+      "impressions": 25865,
+      "clicks": 175,
+      "cost_rub": 4999.33,
+      "goals": {
+        "153002398": {
+          "goal_name": "Переход в мессенджер",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "223261402": {
+          "goal_name": "Автоцель: клик по номеру телефона",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "455466183": {
+          "goal_name": "Успешная отправка бронирования",
+          "ConversionRate": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "Revenue": {
+            "LC": null,
+            "LSCCD": null
+          },
+          "divergence_over_15": false,
+          "note": "в обеих ячейках нет числа"
+        },
+        "704265277": {
+          "goal_name": "CRM: Заказ создан",
+          "ConversionRate": {
+            "LC": 0.57,
+            "LSCCD": 0.57
+          },
+          "Revenue": {
+            "LC": 32700,
+            "LSCCD": 32700
+          },
+          "divergence_over_15": false
+        },
+        "704265282": {
+          "goal_name": "CRM: Заказ оплачен",
+          "ConversionRate": {
+            "LC": 0.57,
+            "LSCCD": 0.57
+          },
+          "Revenue": {
+            "LC": 32700,
+            "LSCCD": 32700
+          },
+          "divergence_over_15": false
+        }
+      },
+      "divergence_over_15": false,
+      "one_side_empty": false
+    }
+  ],
+  "interpretation": {
+    "measured_fact": "ConversionRate по числовым парам LC и LSCCD совпадает во всех кампаниях и целях, где число есть в обоих столбцах: divergence_over_15 не поставлен нигде. В 5 парах «кампания × цель» число есть только в одном столбце (одна ячейка пустая «--»), правило флага к ним не применялось. Revenue по моделям не усреднялась и с ConversionRate не складывалась.",
+    "divergence_over_15": false,
+    "divergence_over_15_where": [],
+    "one_side_empty_pairs": [
+      "116164014 223261402: LC=-- LSCCD=2.22",
+      "118451722 223261402: LC=-- LSCCD=3.8",
+      "118451722 455466183: LC=-- LSCCD=1.27",
+      "118451722 704265277: LC=-- LSCCD=1.27",
+      "118451722 704265282: LC=-- LSCCD=1.27"
+    ]
+  },
+  "orders_layer": {
+    "log": "amigo-metrika/results/simple_orders/2026-12-14.log",
+    "upload_http": 200,
+    "api_validation_status": "PASSED",
+    "elements_count": 276,
+    "upload_failed": false,
+    "status": "подтверждён"
+  },
+  "limitations": [
+    "Ручной перезапуск 15.12; плановый запуск 14.12 10:00 не состоялся. Отчёт построен за 07–13.12.2026 одним запросом.",
+    "Коннектор user-yandex-direct не умеет передавать Goals и AttributionModels, поэтому отчёт отправлен напрямую в Reports API с токеном из окружения, только чтение. Токен в файл не попал.",
+    "Цели: взяты 5 из goals_reference.json (бронь 455466183, телефон 223261402, мессенджер 153002398, CRM: заказ создан 704265277, CRM: заказ оплачен 704265282). Остальные цели справочника в запрос не входили.",
+    "Ячейка «--» в ответе API означает, что числа нет; причина не установлена. Пары с одной пустой ячейкой помечены divergence_over_15=null, это не флаг и не 0.",
+    "Revenue отчёта Директа — не выручка оплаченных броней; для решений использовать агрегат conversions_revenue.",
+    "campaigns_reference.json в репозитории нет (рутина direct_structure_sync не оставила файл): id и имена кампаний взяты из самого ответа отчёта.",
+    "МК 116164014 в ответе отчёта есть; в API кампаний она не видна."
+  ],
+  "handoff_to_metrika": "Вопросов по целям нет: все 5 целей из goals_reference.json. Можно проверить, почему у части кампаний (Поиск 118451722, МК 116164014) одна из моделей возвращает пустую ячейку ConversionRate при заполненной другой."
+}
