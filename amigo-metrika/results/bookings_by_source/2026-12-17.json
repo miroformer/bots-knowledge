@@ -1,0 +1,907 @@
+{
+ "generated_at": "2026-12-17T06:40:19+02:00",
+ "source_rule": "client.source (техническая метка, затем ручное значение); если пусто — канал booking.source: Amigorent -> «Сайт без метки», vseprokaty.ru -> своя группа, Сотрудник -> «источник не указан»; «Яндекс»/«Google» без технической метки -> «... (не уточнено)» (решение владельца 13.12.2026)",
+ "revenue_rule": "полная стоимость брони без залога = сумма полей REST RentProg: rental_cost + hours_cost + delivery + delivery_end + equipment + addons_cost + add_drivers_cost + insurance + clean_payment + gas + damage + fine + hours_cost_end + mileage_cost (совпадает с money.total карточки брони); в агрегатах — только при metrika_status=PAID",
+ "channel_values": {
+  "site": "booking.source = Amigorent (бронь с сайта)",
+  "employee": "booking.source = Сотрудник (завёл сотрудник)",
+  "other": "прочие каналы создания (агрегаторы)",
+  "mixed": "у источника брони из разных каналов, см. channel_counts"
+ },
+ "notes": {
+  "правило": "С 13.12.2026 (решение владельца): приоритет у технической метки client.source (direct*, rsy*, googbiz*, yabiz* ...), затем ручное значение client.source, затем канал брони booking.source. Пустая метка при известном канале не теряется.",
+  "2ГИС": "С 13.12.2026 отдельная группа «2ГИС»: 2gis, 2Гис, 2gis-akr, 2gis-nev, 2Гис Нев, 2гис Акрополь и похожие написания.",
+  "Авито": "Нижняя граница: у части клиентов с Авито client.source не заполнен или указан другой источник.",
+  "Яндекс (не уточнено)": "С 13.12.2026 (раньше «Яндекс (все каналы Яндекса, не только Прокат)»). Значение «Яндекс» в карточке клиента без технической метки: может быть поиск, Директ или карты; ни сотрудник, ни клиент точно не знают. В Директ, Карты и Поиск не относится, расход не приписывается.",
+  "Google (не уточнено)": "С 13.12.2026. «Google»/«Гугл» без технической метки: источник неоднозначен, расход не приписывается.",
+  "Сайт без метки": "client.source = Amigorent/Амигорент/Сайт/website, а также бронь с каналом Amigorent при пустом client.source (раньше такие брони попадали в «источник не указан»).",
+  "vseprokaty.ru": "С 13.12.2026 своя группа: client.source или канал брони vseprokaty.ru.",
+  "источник не указан": "client.source пуст и канал брони не сайт (в основном «Сотрудник»).",
+  "Директ": "Метки direct* и rsy*. Разбивка по кампаниям — в direct_campaigns каждого окна: direct-MK -> «Amigo МК от 27.11.24» (116164014), direct -> Поиск 118451722, direct-brand -> Бренд 716793412, direct-rf -> Туристы РФ 716826933, direct-rt -> Ретаргет 717019733, rsy-rf -> Сети-РФ 705260591, rsy-kld -> Сети-Кгд 45014174; прочие -> «Директ: прочее». Метки Директа заданы на уровне кампании (решение владельца 13.12.2026 у бота Директа). Брони, у которых метка потерялась (первое касание у клиента было не из Директа или метка не дошла до формы брони), в «Директ» не попадают."
+ },
+ "windows": {
+  "7d": {
+   "days": 7,
+   "from": "2026-12-10 06:40",
+   "to": "2026-12-17 06:40",
+   "totals": {
+    "bookings": 81,
+    "paid": 48,
+    "in_progress": 29,
+    "cancelled": 4,
+    "revenue_paid": 609799.93
+   },
+   "groups": {
+    "Авито": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 1,
+     "revenue_paid": 0.0
+    },
+    "Директ": {
+     "bookings": 9,
+     "paid": 2,
+     "in_progress": 6,
+     "cancelled": 1,
+     "revenue_paid": 37700.0
+    },
+    "Яндекс (не уточнено)": {
+     "bookings": 9,
+     "paid": 5,
+     "in_progress": 4,
+     "cancelled": 0,
+     "revenue_paid": 29500.0
+    },
+    "Google (не уточнено)": {
+     "bookings": 3,
+     "paid": 3,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 24900.0
+    },
+    "Карты и справочники": {
+     "bookings": 11,
+     "paid": 7,
+     "in_progress": 4,
+     "cancelled": 0,
+     "revenue_paid": 163100.0
+    },
+    "2ГИС": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0
+    },
+    "Рекомендации": {
+     "bookings": 4,
+     "paid": 3,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 48900.0
+    },
+    "Сайт без метки": {
+     "bookings": 25,
+     "paid": 12,
+     "in_progress": 13,
+     "cancelled": 0,
+     "revenue_paid": 137500.0
+    },
+    "vseprokaty.ru": {
+     "bookings": 0,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 0.0
+    },
+    "Прочее": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 11200.0
+    },
+    "источник не указан": {
+     "bookings": 17,
+     "paid": 15,
+     "in_progress": 0,
+     "cancelled": 2,
+     "revenue_paid": 156999.93
+    }
+   },
+   "direct_campaigns": {
+    "direct-mk": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 116164014,
+     "campaign_name": "Amigo МК от 27.11.24",
+     "label": "direct-MK"
+    },
+    "direct": {
+     "bookings": 4,
+     "paid": 1,
+     "in_progress": 2,
+     "cancelled": 1,
+     "revenue_paid": 30800.0,
+     "campaign_id": 118451722,
+     "campaign_name": "Поиск (Amigo-Поиск-Калининград)",
+     "label": "direct"
+    },
+    "direct-brand": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 716793412,
+     "campaign_name": "Бренд Амиго",
+     "label": "direct-brand"
+    },
+    "direct-rf": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 6900.0,
+     "campaign_id": 716826933,
+     "campaign_name": "Поиск | Туристы | Остальная РФ",
+     "label": "direct-rf"
+    },
+    "direct-rt": {
+     "bookings": 2,
+     "paid": 0,
+     "in_progress": 2,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 717019733,
+     "campaign_name": "Сети | РФ | Ретаргет посетителей",
+     "label": "direct-rt"
+    },
+    "rsy-rf": {
+     "bookings": 0,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 705260591,
+     "campaign_name": "Амиго-сети-РФ",
+     "label": "rsy-rf"
+    },
+    "rsy-kld": {
+     "bookings": 0,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 45014174,
+     "campaign_name": "Амиго-сети-Калининград",
+     "label": "rsy-kld"
+    },
+    "Директ: прочее": {
+     "bookings": 0,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": null,
+     "campaign_name": null,
+     "label": null
+    }
+   },
+   "by_source": {
+    "Amigorent": {
+     "bookings": 20,
+     "paid": 11,
+     "in_progress": 9,
+     "cancelled": 0,
+     "revenue_paid": 120700.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 19,
+      "employee": 1
+     }
+    },
+    "Сотрудник": {
+     "bookings": 17,
+     "paid": 15,
+     "in_progress": 0,
+     "cancelled": 2,
+     "revenue_paid": 156999.93,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 17
+     }
+    },
+    "Яндекс": {
+     "bookings": 9,
+     "paid": 5,
+     "in_progress": 4,
+     "cancelled": 0,
+     "revenue_paid": 29500.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 4,
+      "employee": 5
+     }
+    },
+    "Рекомендация": {
+     "bookings": 4,
+     "paid": 3,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 48900.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "employee": 2,
+      "site": 2
+     }
+    },
+    "googbiz-nev": {
+     "bookings": 4,
+     "paid": 2,
+     "in_progress": 2,
+     "cancelled": 0,
+     "revenue_paid": 42400.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 4
+     }
+    },
+    "direct": {
+     "bookings": 4,
+     "paid": 1,
+     "in_progress": 2,
+     "cancelled": 1,
+     "revenue_paid": 30800.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 4
+     }
+    },
+    "Амигорент": {
+     "bookings": 4,
+     "paid": 1,
+     "in_progress": 3,
+     "cancelled": 0,
+     "revenue_paid": 16800.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 3,
+      "employee": 1
+     }
+    },
+    "Google": {
+     "bookings": 3,
+     "paid": 3,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 24900.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 1,
+      "employee": 2
+     }
+    },
+    "yabiz-nev": {
+     "bookings": 3,
+     "paid": 2,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 102700.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 2,
+      "employee": 1
+     }
+    },
+    "ЯКарты Зел": {
+     "bookings": 3,
+     "paid": 3,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 18000.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 3
+     }
+    },
+    "direct-rt": {
+     "bookings": 2,
+     "paid": 0,
+     "in_progress": 2,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 2
+     }
+    },
+    "Авито": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 1,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "direct-brand": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "direct-rf": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 6900.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "Сайт": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "2gis-nev": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "yamaprk-zel": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "Клд Реклама с машины": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 11200.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 1
+     }
+    },
+    "direct-MK": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    }
+   },
+   "share_empty_client_source": 0.259
+  },
+  "30d": {
+   "days": 30,
+   "from": "2026-11-17 06:40",
+   "to": "2026-12-17 06:40",
+   "totals": {
+    "bookings": 294,
+    "paid": 193,
+    "in_progress": 76,
+    "cancelled": 25,
+    "revenue_paid": 2093296.0
+   },
+   "groups": {
+    "Авито": {
+     "bookings": 5,
+     "paid": 4,
+     "in_progress": 0,
+     "cancelled": 1,
+     "revenue_paid": 29600.0
+    },
+    "Директ": {
+     "bookings": 14,
+     "paid": 5,
+     "in_progress": 7,
+     "cancelled": 2,
+     "revenue_paid": 55400.0
+    },
+    "Яндекс (не уточнено)": {
+     "bookings": 29,
+     "paid": 20,
+     "in_progress": 7,
+     "cancelled": 2,
+     "revenue_paid": 199200.0
+    },
+    "Google (не уточнено)": {
+     "bookings": 7,
+     "paid": 7,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 53600.0
+    },
+    "Карты и справочники": {
+     "bookings": 48,
+     "paid": 29,
+     "in_progress": 16,
+     "cancelled": 3,
+     "revenue_paid": 348300.0
+    },
+    "2ГИС": {
+     "bookings": 3,
+     "paid": 2,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 12700.0
+    },
+    "Рекомендации": {
+     "bookings": 12,
+     "paid": 9,
+     "in_progress": 3,
+     "cancelled": 0,
+     "revenue_paid": 128900.0
+    },
+    "Сайт без метки": {
+     "bookings": 112,
+     "paid": 60,
+     "in_progress": 42,
+     "cancelled": 10,
+     "revenue_paid": 578950.05
+    },
+    "vseprokaty.ru": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 3400.0
+    },
+    "Прочее": {
+     "bookings": 2,
+     "paid": 2,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 17800.0
+    },
+    "источник не указан": {
+     "bookings": 61,
+     "paid": 54,
+     "in_progress": 0,
+     "cancelled": 7,
+     "revenue_paid": 665445.95
+    }
+   },
+   "direct_campaigns": {
+    "direct-mk": {
+     "bookings": 4,
+     "paid": 3,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 17700.0,
+     "campaign_id": 116164014,
+     "campaign_name": "Amigo МК от 27.11.24",
+     "label": "direct-MK"
+    },
+    "direct": {
+     "bookings": 4,
+     "paid": 1,
+     "in_progress": 2,
+     "cancelled": 1,
+     "revenue_paid": 30800.0,
+     "campaign_id": 118451722,
+     "campaign_name": "Поиск (Amigo-Поиск-Калининград)",
+     "label": "direct"
+    },
+    "direct-brand": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 716793412,
+     "campaign_name": "Бренд Амиго",
+     "label": "direct-brand"
+    },
+    "direct-rf": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 6900.0,
+     "campaign_id": 716826933,
+     "campaign_name": "Поиск | Туристы | Остальная РФ",
+     "label": "direct-rf"
+    },
+    "direct-rt": {
+     "bookings": 2,
+     "paid": 0,
+     "in_progress": 2,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 717019733,
+     "campaign_name": "Сети | РФ | Ретаргет посетителей",
+     "label": "direct-rt"
+    },
+    "rsy-rf": {
+     "bookings": 2,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 1,
+     "revenue_paid": 0.0,
+     "campaign_id": 705260591,
+     "campaign_name": "Амиго-сети-РФ",
+     "label": "rsy-rf"
+    },
+    "rsy-kld": {
+     "bookings": 0,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": 45014174,
+     "campaign_name": "Амиго-сети-Калининград",
+     "label": "rsy-kld"
+    },
+    "Директ: прочее": {
+     "bookings": 0,
+     "paid": 0,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "campaign_id": null,
+     "campaign_name": null,
+     "label": null
+    }
+   },
+   "by_source": {
+    "Amigorent": {
+     "bookings": 93,
+     "paid": 49,
+     "in_progress": 34,
+     "cancelled": 10,
+     "revenue_paid": 481900.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 89,
+      "employee": 4
+     }
+    },
+    "Сотрудник": {
+     "bookings": 61,
+     "paid": 54,
+     "in_progress": 0,
+     "cancelled": 7,
+     "revenue_paid": 665445.95,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 61
+     }
+    },
+    "Яндекс": {
+     "bookings": 29,
+     "paid": 20,
+     "in_progress": 7,
+     "cancelled": 2,
+     "revenue_paid": 199200.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 11,
+      "employee": 18
+     }
+    },
+    "googbiz-nev": {
+     "bookings": 21,
+     "paid": 9,
+     "in_progress": 9,
+     "cancelled": 3,
+     "revenue_paid": 105700.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 21
+     }
+    },
+    "Амигорент": {
+     "bookings": 18,
+     "paid": 11,
+     "in_progress": 7,
+     "cancelled": 0,
+     "revenue_paid": 97050.05,
+     "channel": "mixed",
+     "channel_counts": {
+      "employee": 4,
+      "site": 14
+     }
+    },
+    "Рекомендация": {
+     "bookings": 12,
+     "paid": 9,
+     "in_progress": 3,
+     "cancelled": 0,
+     "revenue_paid": 128900.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 6,
+      "employee": 6
+     }
+    },
+    "yabiz-nev": {
+     "bookings": 11,
+     "paid": 7,
+     "in_progress": 4,
+     "cancelled": 0,
+     "revenue_paid": 151000.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 10,
+      "employee": 1
+     }
+    },
+    "ЯКарты Зел": {
+     "bookings": 8,
+     "paid": 8,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 44400.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 8
+     }
+    },
+    "Google": {
+     "bookings": 7,
+     "paid": 7,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 53600.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "employee": 6,
+      "site": 1
+     }
+    },
+    "Авито": {
+     "bookings": 5,
+     "paid": 4,
+     "in_progress": 0,
+     "cancelled": 1,
+     "revenue_paid": 29600.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "employee": 4,
+      "site": 1
+     }
+    },
+    "direct-MK": {
+     "bookings": 4,
+     "paid": 3,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 17700.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 4
+     }
+    },
+    "direct": {
+     "bookings": 4,
+     "paid": 1,
+     "in_progress": 2,
+     "cancelled": 1,
+     "revenue_paid": 30800.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 4
+     }
+    },
+    "yabiz": {
+     "bookings": 3,
+     "paid": 2,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 24800.0,
+     "channel": "mixed",
+     "channel_counts": {
+      "site": 2,
+      "employee": 1
+     }
+    },
+    "rsy-rf": {
+     "bookings": 2,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 1,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 2
+     }
+    },
+    "yamaprk-zel": {
+     "bookings": 2,
+     "paid": 1,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 5800.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 2
+     }
+    },
+    "direct-rt": {
+     "bookings": 2,
+     "paid": 0,
+     "in_progress": 2,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 2
+     }
+    },
+    "2гис Акрополь": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 2200.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 1
+     }
+    },
+    "yamaprk-akr": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 7200.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "vseprokaty.ru": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 3400.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 1
+     }
+    },
+    "2Гис Нев": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 10500.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 1
+     }
+    },
+    "googlemap": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "googbiz-akr": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 9400.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "ЯндексДрайв": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 6600.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 1
+     }
+    },
+    "direct-brand": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "direct-rf": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 6900.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "Сайт": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "2gis-nev": {
+     "bookings": 1,
+     "paid": 0,
+     "in_progress": 1,
+     "cancelled": 0,
+     "revenue_paid": 0.0,
+     "channel": "site",
+     "channel_counts": {
+      "site": 1
+     }
+    },
+    "Клд Реклама с машины": {
+     "bookings": 1,
+     "paid": 1,
+     "in_progress": 0,
+     "cancelled": 0,
+     "revenue_paid": 11200.0,
+     "channel": "employee",
+     "channel_counts": {
+      "employee": 1
+     }
+    }
+   },
+   "share_empty_client_source": 0.286
+  }
+ }
+}
